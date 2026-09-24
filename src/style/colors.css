@@ -1,11 +1,16 @@
 :root {
     --light-background-color: #ffffff;
     --light-text-color: #000000;
-    --light-accent-color: #710193;
+    --light-accent-color: #7A20BA;
+    --light-purple-gradient: linear-gradient(65deg, #7A20BA 0%, #3C2B4D 100%);
 
-    --dark-background-color: #000000;
-    --dark-text-color: #6b6375;
-    --dark-accent-color: #a45ee5;
+    --dark-background-color: #16171d;
+    --dark-code-background-color: #1f2028;
+    --dark-text-color: #9ca3af;
+    --dark-text-color-bright: #f3f4f6;
+    --dark-accent-color: #c084fc;
+    --dark-purple-gradient: linear-gradient(65deg, #a187f0 0%, #5f5299 100%);
+    
 
     --high-contrast-background-color: #000000;
     --high-contrast-text-color: #ffff00;

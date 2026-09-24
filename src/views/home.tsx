@@ -5,6 +5,10 @@ import { RefreshButton } from "../elements/refresh_button.tsx";
 
 export function HomeView( { settings, advisories, update_advisories }: { settings: Settings, advisories: AdvisoryData[], update_advisories: () => Promise<void> } ) {
 
+    const s_header_1 = {
+        
+    }
+
     async function handleRefresh() {
         update_advisories();
     }
