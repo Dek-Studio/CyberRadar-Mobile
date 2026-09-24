@@ -25,11 +25,26 @@ impl AppState {
     }
 }
 
+fn make_client() -> Result<reqwest::Client, reqwest::Error> {
+    let certs: Vec<reqwest::Certificate> = webpki_root_certs::TLS_SERVER_ROOT_CERTS
+        .iter()
+        .filter_map(|c| reqwest::Certificate::from_der(c.as_ref()).ok() )
+        .collect();
+
+    reqwest::Client::builder()
+        .tls_certs_only(certs)
+        .build()
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+
+    let client = make_client().expect("Failed to create reqwest HTTP client");
+
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
-        .manage( AppState::new() )
+        .manage(AppState::new() )
+        .manage(client)
         .invoke_handler( tauri::generate_handler![
             greet,
             update_advisories,
