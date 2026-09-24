@@ -36,7 +36,6 @@ export function BottomMenu({ settings, active_view, advisories_fn, tutorials_fn,
         display: 'flex',
         justifyContent: 'space-between',
 
-        backgroundColor: settings.HighContrastMode ? 'var(--high-contrast-background-color)' : 'var(--background-color)',
     } as React.CSSProperties
 
     const s_button_base = {
@@ -65,6 +64,7 @@ export function BottomMenu({ settings, active_view, advisories_fn, tutorials_fn,
         flexGrow: '0',
         flexShrink: '0',
         minWidth: '0',
+        position: 'relative',
 
         display: 'flex',
         flexDirection: 'column',
@@ -76,8 +76,18 @@ export function BottomMenu({ settings, active_view, advisories_fn, tutorials_fn,
 
         color: settings.HighContrastMode ? 'var(--high-contrast-accent-color)' : 'var(--accent-color)',
 
-        boxShadow: settings.HighContrastMode ? '0 -4px 0 var(--high-contrast-accent-color)' : '0 -4px 0 var(--accent-color)',
+        // boxShadow: settings.HighContrastMode ? '0 -4px 0 var(--high-contrast-accent-color)' : '0 -4px 0 var(--accent-color)',
         backgroundColor: settings.HighContrastMode ? 'color-mix(in srgb, var(--high-contrast-accent-color) 15%, transparent)' : 'color-mix(in srgb, var(--accent-color) 15%, transparent)',
+    } as React.CSSProperties
+
+    const s_button_highlight_strip = {
+        position: 'absolute',
+        top: '0',
+        left: '0',
+        width: '100%',
+        height: '4px',
+        backgroundColor: settings.HighContrastMode ? 'var(--high-contrast-accent-color)' : 'var(--accent-color)',
+        transform: 'translateY(-4px)',
     } as React.CSSProperties
 
     const s_title = {
@@ -95,26 +105,31 @@ export function BottomMenu({ settings, active_view, advisories_fn, tutorials_fn,
             <button style={ active_view === View.Advisories ? s_button_current : s_button_base } onClick={advisories_fn}>
                 <AdvisoriesIcon filled={active_view === View.Advisories ? true : false} />
                 <span style={s_title} >Alerty</span>
+                { active_view === View.Advisories ? <div style={s_button_highlight_strip} /> : null }
             </button>
 
             <button style={ active_view === View.Tutorials ? s_button_current : s_button_base } onClick={tutorials_fn}>
                 <TutorialsIcon filled={active_view === View.Tutorials ? true : false} />
                 <span style={s_title} >Poradniki</span>
+                { active_view === View.Tutorials ? <div style={s_button_highlight_strip} /> : null }
             </button>
 
             <button style={ active_view === View.Home ? s_button_current : s_button_base } onClick={home_fn}>
                 <HomeIcon filled={active_view === View.Home ? true : false} />
                 <span style={s_title} >Start</span>
+                { active_view === View.Home ? <div style={s_button_highlight_strip} /> : null }
             </button>
 
             <button style={ active_view === View.Verifier ? s_button_current : s_button_base } onClick={verifier_fn}>
                 <VerifierIcon filled={active_view === View.Verifier ? true : false} />
                 <span style={s_title} >Sprawdź</span>
+                { active_view === View.Verifier ? <div style={s_button_highlight_strip} /> : null }
             </button>
 
             <button style={ active_view === View.Settings ? s_button_current : s_button_base } onClick={settings_fn}>
                 <SettingsIcon filled={active_view === View.Settings ? true : false} />
                 <span style={s_title} >Opcje</span>
+                { active_view === View.Settings ? <div style={s_button_highlight_strip} /> : null }
             </button>
 
         </nav>

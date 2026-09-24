@@ -7,7 +7,7 @@ import "./style/colors.css";
 
 import { View } from "./enums.ts";
 
-import { BottomMenu } from "./elements/bottom_menu.tsx";
+import { BottomMenu } from "./components/bottom_menu.tsx";
 
 import { Settings } from "./interfaces.ts";
 import { AdvisoryData } from "./interfaces.ts";
@@ -34,6 +34,9 @@ function App() {
         height: '100dvh',
         display: 'flex',
         flexDirection: 'column',
+
+        backgroundImage: settings.HighContrastMode ? '' : 'var(--background-mesh-gradient-image)',
+        backgroundSize: 'var(--background-mesh-gradient-size)',
 
         backgroundColor: settings.HighContrastMode ? 'var(--high-contrast-background-color)' : 'var(--background-color)',
         color: settings.HighContrastMode ? 'var(--high-contrast-text-color)' : 'var(--text-color)',
@@ -69,7 +72,6 @@ function App() {
 
             console.log("Fetched advisories:", fetched_advisories);
             setAdvisories(fetched_advisories);
-            alert("Advisories refreshed successfully!");
         } catch (e) {
             // This catch block will successfully catch errors from either invoke call!
             console.error("Failed to update or load advisories with error:", e);
@@ -84,7 +86,7 @@ function App() {
     return (
         <>
         <div style={s_app} className="App">
-            <Viewport active_view={view} settings={settings} advisories={advisories} toggleMenuNames={toggleMenuNames} toggleHighContrastMode={toggleHighContrastMode} update_advisories={refreshAdvisories}></Viewport>
+            <Viewport active_view={view} settings={settings} advisories={advisories} toggleMenuNames={toggleMenuNames} toggleHighContrastMode={toggleHighContrastMode} update_advisories={refreshAdvisories} setView={setView}></Viewport>
             <BottomMenu settings={settings} active_view={view} home_fn={setViewHome} advisories_fn={setViewAdvisories} tutorials_fn={setViewTutorials} verifier_fn={setViewVerifier} settings_fn={setViewSettings} />
         </div>
         </>
@@ -98,10 +100,11 @@ interface viewportProps {
     toggleMenuNames: () => void;
     toggleHighContrastMode: () => void;
     update_advisories: () => Promise<void>;
+    setView: (view: View) => void;
 }
-function Viewport({ active_view, settings, advisories, toggleMenuNames, toggleHighContrastMode, update_advisories }: viewportProps) {
+function Viewport({ active_view, settings, advisories, toggleMenuNames, toggleHighContrastMode, update_advisories, setView }: viewportProps) {
 
-    const main_style = {
+    const s_main = {
         position: 'relative',
         flexGrow: '1',
         overflowY: 'auto',
@@ -110,9 +113,9 @@ function Viewport({ active_view, settings, advisories, toggleMenuNames, toggleHi
     function render_current_view() {
         switch (active_view) {
             case View.Home:
-                return <HomeView settings={settings} advisories={advisories} update_advisories={update_advisories} />
+                return <HomeView settings={settings} advisories={advisories} update_advisories={update_advisories} setView={setView} />
             case View.Advisories:
-                return <AdvisoriesView advisories={advisories} />
+                return <AdvisoriesView advisories={advisories} settings={settings} />
             case View.Tutorials:
                 return <TutorialsView />
             case View.Verifier:
@@ -125,7 +128,7 @@ function Viewport({ active_view, settings, advisories, toggleMenuNames, toggleHi
 
     return (
         <>
-        <main style={main_style}>
+        <main style={s_main}>
             {render_current_view()}
         </main>
         </>
