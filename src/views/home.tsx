@@ -4,9 +4,12 @@ import { Settings } from "../interfaces.ts";
 import { RefreshButton } from "../elements/refresh_button.tsx";
 
 export function HomeView( { settings, advisories, update_advisories }: { settings: Settings, advisories: AdvisoryData[], update_advisories: () => Promise<void> } ) {
-
     const s_header_1 = {
-        
+        fontWeight: '900',
+        background: settings.HighContrastMode ? 'var(--high-contrast-accent-color)' : 'var(--purple-gradient)',
+        display: 'inline-block',
+        WebkitBackgroundClip: 'text',
+        WebkitTextFillColor: 'transparent',
     }
 
     async function handleRefresh() {
@@ -16,7 +19,7 @@ export function HomeView( { settings, advisories, update_advisories }: { setting
     return (
         <>
         <div>
-            <h1>CyberRadar</h1>
+            <h1 style={s_header_1}>CyberRadar</h1>
         </div>
         <p>Twoja tarcza w walce z oszustwami internetowymi.</p>
 
@@ -26,7 +29,7 @@ export function HomeView( { settings, advisories, update_advisories }: { setting
             ))
         }
 
-        <RefreshButton onClick={handleRefresh} bottom="1rem" right="1rem" />
+        <RefreshButton onClick={handleRefresh} settings={settings} bottom="1rem" right="1rem" />
         </>
     );
 }

@@ -28,8 +28,6 @@ interface BottomMenuProps {
 
 export function BottomMenu({ settings, active_view, advisories_fn, tutorials_fn, home_fn, verifier_fn, settings_fn }: BottomMenuProps) {
 
-    const isDarkMode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-
     const s_nav = {
         flexShrink: '0',
         width: '100vw',
@@ -38,7 +36,7 @@ export function BottomMenu({ settings, active_view, advisories_fn, tutorials_fn,
         display: 'flex',
         justifyContent: 'space-between',
 
-        backgroundColor: settings.HighContrastMode ? 'var(--high-contrast-background-color)' :(isDarkMode ? 'var(--dark-background-color)' : 'var(--light-background-color)'),
+        backgroundColor: settings.HighContrastMode ? 'var(--high-contrast-background-color)' : 'var(--background-color)',
     } as React.CSSProperties
 
     const s_button_base = {
@@ -58,7 +56,7 @@ export function BottomMenu({ settings, active_view, advisories_fn, tutorials_fn,
         border: 'none',
         outline: 'none',
 
-        color: settings.HighContrastMode ? 'var(--high-contrast-text-color)' :(isDarkMode ? 'var(--dark-text-color)' : 'var(--light-text-color)'),
+        color: settings.HighContrastMode ? 'var(--high-contrast-text-color)' : 'var(--text-color)',
     } as React.CSSProperties
 
     const s_button_current = {
@@ -76,10 +74,10 @@ export function BottomMenu({ settings, active_view, advisories_fn, tutorials_fn,
 
         border: 'none',
 
-        color: settings.HighContrastMode ? 'var(--high-contrast-accent-color)' :(isDarkMode ? 'var(--dark-accent-color)' : 'var(--light-accent-color)'),
+        color: settings.HighContrastMode ? 'var(--high-contrast-accent-color)' : 'var(--accent-color)',
 
-        boxShadow: settings.HighContrastMode ? '0 -4px 0 var(--high-contrast-accent-color)' :(isDarkMode ? '0 -4px 0 var(--dark-accent-color)' : '0 -4px 0 var(--light-accent-color)'),
-        backgroundColor: settings.HighContrastMode ? 'color-mix(in srgb, var(--high-contrast-accent-color) 15%, transparent)' :(isDarkMode ? 'color-mix(in srgb, var(--dark-accent-color) 15%, transparent)' : 'color-mix(in srgb, var(--light-accent-color) 15%, transparent)'),
+        boxShadow: settings.HighContrastMode ? '0 -4px 0 var(--high-contrast-accent-color)' : '0 -4px 0 var(--accent-color)',
+        backgroundColor: settings.HighContrastMode ? 'color-mix(in srgb, var(--high-contrast-accent-color) 15%, transparent)' : 'color-mix(in srgb, var(--accent-color) 15%, transparent)',
     } as React.CSSProperties
 
     const s_title = {

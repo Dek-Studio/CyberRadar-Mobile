@@ -25,20 +25,18 @@ function App() {
     const [view, setView] = useState<View>(View.Home);
     const [settings, setSettings] = useState<Settings>({
         ShowMenuNames: true,
-        HighContrastMode: false
+        HighContrastMode: false,
     });
     const [advisories, setAdvisories] = useState<AdvisoryData[]>([]);
-
-    const isDarkMode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-
+    
     const s_app = {
-        width: '100vw',
-        height: '100vh',
+        width: '100dvw',
+        height: '100dvh',
         display: 'flex',
         flexDirection: 'column',
 
-        backgroundColor: settings.HighContrastMode ? 'var(--high-contrast-background-color)' :(isDarkMode ? 'var(--dark-background-color)' : 'var(--light-background-color)'),
-        color: settings.HighContrastMode ? 'var(--high-contrast-text-color)' :(isDarkMode ? 'var(--dark-text-color)' : 'var(--light-text-color)'),
+        backgroundColor: settings.HighContrastMode ? 'var(--high-contrast-background-color)' : 'var(--background-color)',
+        color: settings.HighContrastMode ? 'var(--high-contrast-text-color)' : 'var(--text-color)',
     } as React.CSSProperties
 
     function toggleMenuNames() {
