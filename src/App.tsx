@@ -17,6 +17,7 @@ import { AdvisoriesView } from "./views/advisories.tsx";
 import { TutorialsView } from "./views/tutorials.tsx";
 import { VerifierView } from "./views/verifier.tsx";
 import { SettingsView } from "./views/settings.tsx";
+import { AdvisoryView } from "./views/advisory.tsx";
 
 // =========================================
 // App contents
@@ -28,7 +29,23 @@ function App() {
         HighContrastMode: false,
     });
     const [advisories, setAdvisories] = useState<AdvisoryData[]>([]);
-    
+    const [previousView, setPreviousView] = useState<View>(View.Home);
+    const [currentAdvisory, setCurrentAdvisory] = useState<AdvisoryData | null>(null);
+
+    function openAdvisory(advisory_slug: string) {
+        setPreviousView(view);
+
+        const advisory = advisories.find(a => a.slug === advisory_slug);
+
+        if (advisory) {
+            setCurrentAdvisory(advisory);
+            setPreviousView(view);
+            setView(View.Advisory);
+        } else {
+            console.error(`Advisory with slug ${advisory_slug} not found.`);
+        }
+    }
+
     const s_app = {
         width: '100dvw',
         height: '100dvh',
@@ -86,7 +103,7 @@ function App() {
     return (
         <>
         <div style={s_app} className="App">
-            <Viewport active_view={view} settings={settings} advisories={advisories} toggleMenuNames={toggleMenuNames} toggleHighContrastMode={toggleHighContrastMode} update_advisories={refreshAdvisories} setView={setView}></Viewport>
+            <Viewport current_advisory={currentAdvisory} openAdvisory={openAdvisory} active_view={view} settings={settings} advisories={advisories} toggleMenuNames={toggleMenuNames} toggleHighContrastMode={toggleHighContrastMode} update_advisories={refreshAdvisories} setView={setView}></Viewport>
             <BottomMenu settings={settings} active_view={view} home_fn={setViewHome} advisories_fn={setViewAdvisories} tutorials_fn={setViewTutorials} verifier_fn={setViewVerifier} settings_fn={setViewSettings} />
         </div>
         </>
@@ -101,8 +118,10 @@ interface viewportProps {
     toggleHighContrastMode: () => void;
     update_advisories: () => Promise<void>;
     setView: (view: View) => void;
+    openAdvisory: (advisory_slug: string) => void;
+    current_advisory: AdvisoryData | null;
 }
-function Viewport({ active_view, settings, advisories, toggleMenuNames, toggleHighContrastMode, update_advisories, setView }: viewportProps) {
+function Viewport({ current_advisory, active_view, settings, advisories, toggleMenuNames, toggleHighContrastMode, update_advisories, setView, openAdvisory }: viewportProps) {
 
     const s_main = {
         position: 'relative',
@@ -113,15 +132,17 @@ function Viewport({ active_view, settings, advisories, toggleMenuNames, toggleHi
     function render_current_view() {
         switch (active_view) {
             case View.Home:
-                return <HomeView settings={settings} advisories={advisories} update_advisories={update_advisories} setView={setView} />
+                return <HomeView openAdvisory={openAdvisory} settings={settings} advisories={advisories} update_advisories={update_advisories} setView={setView} />
             case View.Advisories:
-                return <AdvisoriesView advisories={advisories} settings={settings} />
+                return <AdvisoriesView openAdvisory={openAdvisory} advisories={advisories} settings={settings} />
             case View.Tutorials:
                 return <TutorialsView />
             case View.Verifier:
                 return <VerifierView />
             case View.Settings:
                 return <SettingsView settings={settings} toggleShowMenuNames={toggleMenuNames} toggleHighContrastMode={toggleHighContrastMode} />
+            case View.Advisory:
+                return <AdvisoryView advisory_data={current_advisory} />
         }
     }
 

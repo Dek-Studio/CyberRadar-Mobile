@@ -3,8 +3,9 @@ import { Advisory } from "../components/advisory.tsx";
 import { Settings } from "../interfaces.ts";
 import { RefreshButton } from "../components/refresh_button.tsx";
 import { View } from "../enums.ts";
+import FooterFiller from "../components/fillers.tsx";
 
-export function HomeView( { settings, advisories, update_advisories, setView }: { settings: Settings, advisories: AdvisoryData[], update_advisories: () => Promise<void>, setView: (view: View) => void } ) {
+export function HomeView( { settings, advisories, update_advisories, setView, openAdvisory }: { settings: Settings, advisories: AdvisoryData[], update_advisories: () => Promise<void>, setView: (view: View) => void, openAdvisory: (advisory_slug: string) => void } ) {
     const s_header_1_container = {
         display: 'flex',
         flexDirection: 'column',
@@ -77,9 +78,11 @@ export function HomeView( { settings, advisories, update_advisories, setView }: 
             <button style={s_more_button} onClick={setViewAdvisories}>Więcej...</button>
             {
                 advisories.slice(0, 3).map((advisory, index) => (
-                    <Advisory key={index} settings={settings} advisory={advisory} />
+                    <Advisory openAdvisory={openAdvisory} key={index} settings={settings} advisory={advisory} />
                 ))
             }
+
+            <FooterFiller />
         </div>
 
         <RefreshButton onClick={handleRefresh} settings={settings} bottom="1rem" right="1rem" />

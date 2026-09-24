@@ -1,7 +1,8 @@
 import { AdvisoryData, Settings } from "../interfaces.ts";
 import { Advisory } from "../components/advisory.tsx";
+import FooterFiller from "../components/fillers.tsx";
 
-export function AdvisoriesView( { advisories, settings }: { advisories: AdvisoryData[], settings: Settings } ) {
+export function AdvisoriesView( { advisories, settings, openAdvisory }: { advisories: AdvisoryData[], settings: Settings, openAdvisory: (advisory_slug: string) => void } ) {
 
     const s_header_1 = {
         fontSize: '2.5rem',
@@ -38,9 +39,11 @@ export function AdvisoriesView( { advisories, settings }: { advisories: Advisory
 
             {
                 advisories.map((advisory, index) => (
-                    <Advisory key={index} settings={settings} advisory={advisory} />
+                    <Advisory key={index} settings={settings} advisory={advisory} openAdvisory={openAdvisory} />
                 ))
             }
+
+            <FooterFiller />
         </div>
         </>
     );

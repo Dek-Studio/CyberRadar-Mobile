@@ -1,7 +1,7 @@
 import { AdvisoryData, Settings } from "../interfaces.ts";
 import { formatDateTime } from "../utils/format_date.ts";
 
-export function Advisory( { settings, advisory }: { settings: Settings, advisory: AdvisoryData } ) {
+export function Advisory( { settings, advisory, openAdvisory }: { settings: Settings, advisory: AdvisoryData, openAdvisory: (advisory_slug: string) => void } ) {
 
     const s_container = {
         display: 'flex',
@@ -39,9 +39,13 @@ export function Advisory( { settings, advisory }: { settings: Settings, advisory
         margin: '0 0 0.25rem 0',
     } as React.CSSProperties
 
+    function handleClick() {
+        openAdvisory(advisory.slug);
+    }
+
     return (
         <>
-        <div style={s_container}>
+        <div style={s_container} onClick={handleClick}>
             <p style={s_date}> {formatDateTime(advisory.publication_date)} </p>
             <h2 style={s_title}> {advisory.title} </h2>
             <p style={s_lead}> {advisory.lead} </p>
