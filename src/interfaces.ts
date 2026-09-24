@@ -1,0 +1,11 @@
+export interface Settings {
+    ShowMenuNames: boolean;
+    HighContrastMode: boolean;
+}
+export interface AdvisoryData {
+    title: string,
+    slug: string,
+    lead: string,
+    description: string,
+    publication_date: string,
+}

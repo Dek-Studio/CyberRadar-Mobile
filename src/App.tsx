@@ -1,51 +1,137 @@
-import { useState } from "react";
-import reactLogo from "./assets/react.svg";
+import { useState, useEffect } from "react";
+
 import { invoke } from "@tauri-apps/api/core";
-import "./App.css";
+
+import "./style/style.css";
+import "./style/colors.css";
+
+import { View } from "./enums.ts";
+
+import { BottomMenu } from "./elements/bottom_menu.tsx";
+
+import { Settings } from "./interfaces.ts";
+import { AdvisoryData } from "./interfaces.ts";
+
+import { HomeView } from "./views/home.tsx";
+import { AdvisoriesView } from "./views/advisories.tsx";
+import { TutorialsView } from "./views/tutorials.tsx";
+import { VerifierView } from "./views/verifier.tsx";
+import { SettingsView } from "./views/settings.tsx";
+
+// =========================================
+// App contents
 
 function App() {
-  const [greetMsg, setGreetMsg] = useState("");
-  const [name, setName] = useState("");
+    const [view, setView] = useState<View>(View.Home);
+    const [settings, setSettings] = useState<Settings>({
+        ShowMenuNames: true,
+        HighContrastMode: false
+    });
+    const [advisories, setAdvisories] = useState<AdvisoryData[]>([]);
 
-  async function greet() {
-    // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
-    setGreetMsg(await invoke("greet", { name }));
-  }
+    const isDarkMode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
 
-  return (
-    <main className="container">
-      <h1>Welcome to Tauri + React</h1>
+    const s_app = {
+        width: '100vw',
+        height: '100vh',
+        display: 'flex',
+        flexDirection: 'column',
 
-      <div className="row">
-        <a href="https://vite.dev" target="_blank">
-          <img src="/vite.svg" className="logo vite" alt="Vite logo" />
-        </a>
-        <a href="https://tauri.app" target="_blank">
-          <img src="/tauri.svg" className="logo tauri" alt="Tauri logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <p>Click on the Tauri, Vite, and React logos to learn more.</p>
+        backgroundColor: settings.HighContrastMode ? 'var(--high-contrast-background-color)' :(isDarkMode ? 'var(--dark-background-color)' : 'var(--light-background-color)'),
+        color: settings.HighContrastMode ? 'var(--high-contrast-text-color)' :(isDarkMode ? 'var(--dark-text-color)' : 'var(--light-text-color)'),
+    } as React.CSSProperties
 
-      <form
-        className="row"
-        onSubmit={(e) => {
-          e.preventDefault();
-          greet();
-        }}
-      >
-        <input
-          id="greet-input"
-          onChange={(e) => setName(e.currentTarget.value)}
-          placeholder="Enter a name..."
-        />
-        <button type="submit">Greet</button>
-      </form>
-      <p>{greetMsg}</p>
-    </main>
-  );
+    function toggleMenuNames() {
+        setSettings(prevSettings => ({
+            ...prevSettings,
+            ShowMenuNames: !prevSettings.ShowMenuNames
+        }));
+    }
+    function toggleHighContrastMode() {
+        setSettings(prevSettings => ({
+            ...prevSettings,
+            HighContrastMode: !prevSettings.HighContrastMode
+        }));
+    }
+
+    function setViewHome() { setView(View.Home) };
+    function setViewAdvisories() { setView(View.Advisories) };
+    function setViewTutorials() { setView(View.Tutorials) };
+    function setViewVerifier() { setView(View.Verifier) };
+    function setViewSettings() { setView(View.Settings) };
+    
+
+    async function refreshAdvisories() {
+        try {
+            // 1. Tell Rust to fetch the latest network data and save it to state
+            await invoke('update_advisories');
+
+            // 2. ONLY after that finishes, grab the updated state from Rust
+            const fetched_advisories = await invoke<AdvisoryData[]>('get_advisories');
+
+            console.log("Fetched advisories:", fetched_advisories);
+            setAdvisories(fetched_advisories);
+            alert("Advisories refreshed successfully!");
+        } catch (e) {
+            // This catch block will successfully catch errors from either invoke call!
+            console.error("Failed to update or load advisories with error:", e);
+        }
+    }
+
+    useEffect(() => {
+        refreshAdvisories();
+    }, [])
+
+
+    return (
+        <>
+        <div style={s_app} className="App">
+            <Viewport active_view={view} settings={settings} advisories={advisories} toggleMenuNames={toggleMenuNames} toggleHighContrastMode={toggleHighContrastMode} update_advisories={refreshAdvisories}></Viewport>
+            <BottomMenu settings={settings} active_view={view} home_fn={setViewHome} advisories_fn={setViewAdvisories} tutorials_fn={setViewTutorials} verifier_fn={setViewVerifier} settings_fn={setViewSettings} />
+        </div>
+        </>
+    );
+}
+
+interface viewportProps {
+    active_view: View;
+    settings: Settings;
+    advisories: AdvisoryData[];
+    toggleMenuNames: () => void;
+    toggleHighContrastMode: () => void;
+    update_advisories: () => Promise<void>;
+}
+function Viewport({ active_view, settings, advisories, toggleMenuNames, toggleHighContrastMode, update_advisories }: viewportProps) {
+
+    const main_style = {
+        position: 'relative',
+        flexGrow: '1',
+        overflowY: 'auto',
+    } as React.CSSProperties
+
+    function render_current_view() {
+        switch (active_view) {
+            case View.Home:
+                return <HomeView settings={settings} advisories={advisories} update_advisories={update_advisories} />
+            case View.Advisories:
+                return <AdvisoriesView advisories={advisories} />
+            case View.Tutorials:
+                return <TutorialsView />
+            case View.Verifier:
+                return <VerifierView />
+            case View.Settings:
+                return <SettingsView settings={settings} toggleShowMenuNames={toggleMenuNames} toggleHighContrastMode={toggleHighContrastMode} />
+        }
+    }
+
+
+    return (
+        <>
+        <main style={main_style}>
+            {render_current_view()}
+        </main>
+        </>
+    );
 }
 
 export default App;
