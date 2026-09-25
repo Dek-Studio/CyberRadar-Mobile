@@ -85,7 +85,7 @@ export function HomeView( { settings, advisories, update_advisories, setView, op
             <FooterFiller />
         </div>
 
-        <RefreshButton onClick={handleRefresh} settings={settings} bottom="1rem" right="1rem" />
+        <RefreshButton onClick={handleRefresh} settings={settings} bottom="2rem" right="1.25rem" />
         </>
     );
 }

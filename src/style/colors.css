@@ -30,6 +30,10 @@
         --background-mesh-gradient-size: 42px 42px, 42px 42px, auto, auto, auto;
     }
 
+    /* default fallbacks if TSX fails */
+    --anchor-color: #3c7ec0;
+    --bold-text-color: var(--text-color-bright);
+
     --high-contrast-background-color: #000000;
     --high-contrast-text-color: #ffff00;
     --high-contrast-accent-color: #ff00ff;

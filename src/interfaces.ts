@@ -1,6 +1,7 @@
 export interface Settings {
     ShowMenuNames: boolean;
     HighContrastMode: boolean;
+    LargeFontMode: boolean;
 }
 export interface AdvisoryData {
     title: string,

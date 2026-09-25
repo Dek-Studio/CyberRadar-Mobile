@@ -9,6 +9,15 @@ body {
     font-family: Inter, sans-serif !important;
 }
 
+a, 
+a b, 
+a strong {
+    color: var(--anchor-color);
+}
+b, strong {
+    color: var(--bold-text-color);
+}
+
 #root {
     display: flex;
     flex-direction: column;

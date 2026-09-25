@@ -27,10 +27,13 @@ function App() {
     const [settings, setSettings] = useState<Settings>({
         ShowMenuNames: true,
         HighContrastMode: false,
+        LargeFontMode: false,
     });
     const [advisories, setAdvisories] = useState<AdvisoryData[]>([]);
     const [previousView, setPreviousView] = useState<View>(View.Home);
     const [currentAdvisory, setCurrentAdvisory] = useState<AdvisoryData | null>(null);
+
+    document.documentElement.style.fontSize = settings.LargeFontMode ? '130%' : '100%';
 
     function goBack() {
         setView(previousView);
@@ -55,6 +58,9 @@ function App() {
         display: 'flex',
         flexDirection: 'column',
 
+        '--bold-text-color': settings.HighContrastMode ? 'var(--high-contrast-text-color)' : 'var(--text-color-bright)',
+        '--anchor-color': settings.HighContrastMode ? 'var(--high-contrast-accent-color)' : 'var(--accent-color)',
+
         backgroundImage: settings.HighContrastMode ? '' : 'var(--background-mesh-gradient-image)',
         backgroundSize: 'var(--background-mesh-gradient-size)',
 
@@ -72,6 +78,12 @@ function App() {
         setSettings(prevSettings => ({
             ...prevSettings,
             HighContrastMode: !prevSettings.HighContrastMode
+        }));
+    }
+    function toggleLargeFontMode() {
+        setSettings(prevSettings => ({
+            ...prevSettings,
+            LargeFontMode: !prevSettings.LargeFontMode
         }));
     }
 
@@ -106,7 +118,7 @@ function App() {
     return (
         <>
         <div style={s_app} className="App">
-            <Viewport go_back={goBack} current_advisory={currentAdvisory} openAdvisory={openAdvisory} active_view={view} settings={settings} advisories={advisories} toggleMenuNames={toggleMenuNames} toggleHighContrastMode={toggleHighContrastMode} update_advisories={refreshAdvisories} setView={setView}></Viewport>
+            <Viewport toggleLargeFontMode={toggleLargeFontMode} go_back={goBack} current_advisory={currentAdvisory} openAdvisory={openAdvisory} active_view={view} settings={settings} advisories={advisories} toggleMenuNames={toggleMenuNames} toggleHighContrastMode={toggleHighContrastMode} update_advisories={refreshAdvisories} setView={setView}></Viewport>
             <BottomMenu settings={settings} active_view={view} home_fn={setViewHome} advisories_fn={setViewAdvisories} tutorials_fn={setViewTutorials} verifier_fn={setViewVerifier} settings_fn={setViewSettings} />
         </div>
         </>
@@ -124,8 +136,9 @@ interface viewportProps {
     openAdvisory: (advisory_slug: string) => void;
     current_advisory: AdvisoryData | null;
     go_back: () => void;
+    toggleLargeFontMode: () => void;
 }
-function Viewport({ current_advisory, active_view, settings, advisories, toggleMenuNames, toggleHighContrastMode, update_advisories, setView, openAdvisory, go_back }: viewportProps) {
+function Viewport({ toggleLargeFontMode, current_advisory, active_view, settings, advisories, toggleMenuNames, toggleHighContrastMode, update_advisories, setView, openAdvisory, go_back }: viewportProps) {
 
     const s_main = {
         position: 'relative',
@@ -145,9 +158,9 @@ function Viewport({ current_advisory, active_view, settings, advisories, toggleM
             case View.Verifier:
                 return <VerifierView />
             case View.Settings:
-                return <SettingsView settings={settings} toggleShowMenuNames={toggleMenuNames} toggleHighContrastMode={toggleHighContrastMode} />
+                return <SettingsView toggleLargeFontMode={toggleLargeFontMode} settings={settings} toggleShowMenuNames={toggleMenuNames} toggleHighContrastMode={toggleHighContrastMode} />
             case View.Advisory:
-                return <AdvisoryView go_back={go_back} advisory_data={current_advisory} />
+                return <AdvisoryView settings={settings} go_back={go_back} advisory_data={current_advisory} />
         }
     }
 
