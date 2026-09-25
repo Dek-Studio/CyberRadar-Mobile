@@ -31,8 +31,8 @@ export function BottomMenu({ settings, active_view, advisories_fn, tutorials_fn,
     const s_nav = {
         flexShrink: '0',
         width: '100vw',
-        height: 'calc(75px + env(safe-area-inset-bottom, 30px))',
-        paddingBottom: 'env(safe-area-inset-bottom, 30px)',
+        height: 'calc(75px + max(20px, env(safe-area-inset-bottom, 20px)))',
+        paddingBottom: 'max(20px, env(safe-area-inset-bottom, 20px))',
         display: 'flex',
         justifyContent: 'space-between',
 
@@ -77,7 +77,7 @@ export function BottomMenu({ settings, active_view, advisories_fn, tutorials_fn,
         color: settings.HighContrastMode ? 'var(--high-contrast-accent-color)' : 'var(--accent-color)',
 
         // boxShadow: settings.HighContrastMode ? '0 -4px 0 var(--high-contrast-accent-color)' : '0 -4px 0 var(--accent-color)',
-        backgroundColor: settings.HighContrastMode ? 'color-mix(in srgb, var(--high-contrast-accent-color) 15%, transparent)' : 'color-mix(in srgb, var(--accent-color) 15%, transparent)',
+        background: settings.HighContrastMode ? 'color-mix(in srgb, var(--high-contrast-accent-color) 25%, transparent)' : 'linear-gradient(to bottom, color-mix(in srgb, var(--accent-color) 25%, transparent), transparent)',
     } as React.CSSProperties
 
     const s_button_highlight_strip = {

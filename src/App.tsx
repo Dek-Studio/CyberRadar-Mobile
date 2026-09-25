@@ -32,6 +32,9 @@ function App() {
     const [previousView, setPreviousView] = useState<View>(View.Home);
     const [currentAdvisory, setCurrentAdvisory] = useState<AdvisoryData | null>(null);
 
+    function goBack() {
+        setView(previousView);
+    }
     function openAdvisory(advisory_slug: string) {
         setPreviousView(view);
 
@@ -103,7 +106,7 @@ function App() {
     return (
         <>
         <div style={s_app} className="App">
-            <Viewport current_advisory={currentAdvisory} openAdvisory={openAdvisory} active_view={view} settings={settings} advisories={advisories} toggleMenuNames={toggleMenuNames} toggleHighContrastMode={toggleHighContrastMode} update_advisories={refreshAdvisories} setView={setView}></Viewport>
+            <Viewport go_back={goBack} current_advisory={currentAdvisory} openAdvisory={openAdvisory} active_view={view} settings={settings} advisories={advisories} toggleMenuNames={toggleMenuNames} toggleHighContrastMode={toggleHighContrastMode} update_advisories={refreshAdvisories} setView={setView}></Viewport>
             <BottomMenu settings={settings} active_view={view} home_fn={setViewHome} advisories_fn={setViewAdvisories} tutorials_fn={setViewTutorials} verifier_fn={setViewVerifier} settings_fn={setViewSettings} />
         </div>
         </>
@@ -120,13 +123,15 @@ interface viewportProps {
     setView: (view: View) => void;
     openAdvisory: (advisory_slug: string) => void;
     current_advisory: AdvisoryData | null;
+    go_back: () => void;
 }
-function Viewport({ current_advisory, active_view, settings, advisories, toggleMenuNames, toggleHighContrastMode, update_advisories, setView, openAdvisory }: viewportProps) {
+function Viewport({ current_advisory, active_view, settings, advisories, toggleMenuNames, toggleHighContrastMode, update_advisories, setView, openAdvisory, go_back }: viewportProps) {
 
     const s_main = {
         position: 'relative',
         flexGrow: '1',
         overflowY: 'auto',
+        marginTop: 'max(24px, env(safe-area-inset-top, 24px))',
     } as React.CSSProperties
 
     function render_current_view() {
@@ -142,7 +147,7 @@ function Viewport({ current_advisory, active_view, settings, advisories, toggleM
             case View.Settings:
                 return <SettingsView settings={settings} toggleShowMenuNames={toggleMenuNames} toggleHighContrastMode={toggleHighContrastMode} />
             case View.Advisory:
-                return <AdvisoryView advisory_data={current_advisory} />
+                return <AdvisoryView go_back={go_back} advisory_data={current_advisory} />
         }
     }
 
