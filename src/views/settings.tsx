@@ -1,5 +1,15 @@
+import FooterFiller from "../components/fillers.tsx";
 import { ToggleSwitch } from "../components/toggle_switch.tsx";
 import { Settings } from "../interfaces.ts";
+import packageInfo from "../../package.json";
+
+import { openUrl } from "@tauri-apps/plugin-opener";
+
+import GitHubSVG from "../assets/github_logo.svg?raw";
+import WebsiteSVG from "../assets/website.svg?raw";
+import CertSVG from "../assets/cert_logo.svg?raw";
+import StyleSVG from "../assets/style.svg?raw";
+import BugReportSVG from "../assets/bug_report.svg?raw";
 
 interface SettingsViewProps {
     settings: Settings;
@@ -8,6 +18,28 @@ interface SettingsViewProps {
     toggleLargeFontMode: () => void;
 }
 export function SettingsView({ settings, toggleShowMenuNames, toggleHighContrastMode, toggleLargeFontMode }: SettingsViewProps) {
+
+    let s_h1 = {};
+    if (settings.HighContrastMode) {
+        s_h1 = {
+            fontSize: '2.5rem',
+            fontWeight: '900',
+            display: 'inline-block',
+            color: 'var(--high-contrast-accent-color)',
+            margin: '1rem 0',
+        }
+    } else {
+        s_h1 = {
+            fontSize: '2.5rem',
+            fontWeight: '900',
+            background: settings.HighContrastMode ? 'var(--high-contrast-accent-color)' : 'var(--purple-gradient)',
+            display: 'inline-block',
+            WebkitBackgroundClip: 'text',
+            WebkitTextFillColor: 'transparent',
+            margin: '1rem 0',
+        }
+    }
+    
 
     const s_fade = {
         width: '100%',
@@ -21,9 +53,9 @@ export function SettingsView({ settings, toggleShowMenuNames, toggleHighContrast
     return (
         <>
         <div style={s_fade}>
-            <h1>Ustawienia</h1>
+            <h1 style={s_h1}>Ustawienia</h1>
             <section>
-                <h2>Wygląd</h2>
+                <CategoryName settings={settings} icon={StyleSVG} name="Opcje wyświetlania" />
                 <ToggleSetting settings={settings}
                     setting_name="Nazwy przycisków"
                     setting_description="Opcja ta przełącza wyświetlanie podpisów przycisków menu na dole ekranu. Włącz ją, jeśli wolisz widzieć etykiety tekstowe obok ikon, aby łatwiej rozpoznać poszczególne sekcje aplikacji."
@@ -43,6 +75,20 @@ export function SettingsView({ settings, toggleShowMenuNames, toggleHighContrast
                     on_toggle={toggleLargeFontMode}
                 />
             </section>
+            <DividerLine settings={settings} />
+            <Url settings={settings} url="https://github.com/Dek-Studio/CyberRadar-Mobile/issues/new" icon={BugReportSVG} text="Zgłaszanie błędów w aplikacji" important />
+            <Url settings={settings} url="https://cyberradar.arekmas.pl" icon={WebsiteSVG} text="Wersja przeglądarkowa aplikacji" />
+            <DividerLine settings={settings} />
+            <section>
+                <Text settings={settings} text={`Wersja aplikacji: ${packageInfo.version}`} />
+                <Text settings={settings} text={"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Tortor ultricies lacus metus tempus nec mi. Ac lorem sollicitudin suspendisse suscipit et in posuere sapien magna mi tempor erat. Curabitur erat auctor purus etiam aliquam id nunc vitae pretium laoreet sagittis. Laoreet quis bibendum cursus nulla dui iaculis vivamus in lectus. Phasellus augue in sed ut ante pretium ut et sem. Amet ut at etiam leo dolor nunc finibus. Leo nunc tortor eget eget. Eleifend dignissim sit enim et vel curabitur donec ac mi auctor sapien nibh. Purus dolor aliquam porta ipsum turpis tristique dictum nam erat congue."} />
+                <Url settings={settings} url="https://github.com/Dek-Studio/CyberRadar-Mobile" icon={GitHubSVG} text="Repozytorium aplikacji mobilnej" />
+                <Url settings={settings} url="https://github.com/Dek-Studio/CyberRadar-Web" icon={GitHubSVG} text="Repozytorium aplikacji przeglądarkowej" />
+                <Url settings={settings} url="https://github.com/Dek-Studio/CyberRadar-Backend" icon={GitHubSVG} text="Repozytorium serwera API" />
+                <Url settings={settings} url="https://cert.pl" icon={CertSVG} text="Autorzy ostrzeżeń" aspect_ratio="202.46/52.29" />
+            </section>
+
+            <FooterFiller />
         </div>
         </>
     );
@@ -92,5 +138,165 @@ function ToggleSetting({ settings, setting_name, setting_description, setting_va
             </div>
             <p style={s_description}>{setting_description}</p>
         </div>
+    );
+}
+
+function Text( { settings, text }: { settings: Settings, text: string } ) {
+    const s_text = {
+        color: settings.HighContrastMode ? 'var(--high-contrast-text-color)' : 'var(--text-color)',
+        fontSize: '1.15rem',
+        textAlign: 'justify',
+        hyphens: 'auto',
+        WebkitHyphens: 'auto',
+        MozHyphens: 'auto',
+        msHyphens: 'auto',
+        textJustify: 'inter-word',
+        margin: '1rem 0 1rem 0',
+    } as React.CSSProperties
+
+    return (
+        <p style={s_text}>{text}</p>
+    );
+}
+
+function Url( { settings, url, text, icon, aspect_ratio, important }: { settings: Settings, url: string, text: string, icon?: string, aspect_ratio?: string, important?: boolean } ) {
+
+    let s_button = {} as React.CSSProperties;
+
+    if (important) {
+        s_button = {
+            display: 'flex',
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'flex-start',
+            gap: '1rem',
+            border: 'none',
+            padding: '15px 20px',
+            margin: '1rem 0 1rem 0',
+            textAlign: 'left',
+            width: '100%',
+
+            background: settings.HighContrastMode ? 'var(--high-contrast-accent-color)' : 'transparent',
+            backdropFilter: settings.HighContrastMode ? '' : 'blur(1.5rem)',
+            backgroundColor: settings.HighContrastMode ? 'var(--high-contrast-background-color)' : 'color-mix(in srgb, var(--accent-color) 10%, transparent)',
+            borderRadius: '.5rem',
+            boxShadow: settings.HighContrastMode ? '0 0 0 2px var(--high-contrast-text-color)' : 'inset 0 0 12px .5px color-mix(in srgb, var(--accent-color) 80%, transparent)',
+
+            color: settings.HighContrastMode ? 'var(--high-contrast-accent-color)' : 'var(--accent-color)',
+            fontSize: '1.05rem',
+        }
+    } else {
+        s_button = {
+            display: 'flex',
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'flex-start',
+            gap: '1rem',
+            border: 'none',
+            padding: '15px 20px',
+            margin: '1rem 0 1rem 0',
+            textAlign: 'left',
+            width: '100%',
+
+            background: settings.HighContrastMode ? 'var(--high-contrast-accent-color)' : 'transparent',
+            backdropFilter: settings.HighContrastMode ? '' : 'blur(1.5rem)',
+            backgroundColor: settings.HighContrastMode ? 'var(--high-contrast-background-color)' : 'color-mix(in srgb, var(--text-color) 3%, transparent)',
+            borderRadius: '.5rem',
+            boxShadow: settings.HighContrastMode ? '0 0 0 2px var(--high-contrast-text-color)' : 'inset 0 0 12px .5px color-mix(in srgb, var(--text-color) 80%, transparent)',
+
+            color: settings.HighContrastMode ? 'var(--high-contrast-accent-color)' : 'var(--text-color)',
+            fontSize: '1.05rem',
+        }
+    }
+
+    if (!aspect_ratio) {
+        aspect_ratio = '1';
+    }
+    const s_icon = {
+        aspectRatio: aspect_ratio,
+        padding: '0',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        margin: '0',
+        height: '1.25rem',
+        width: 'auto',
+    } as React.CSSProperties
+
+    if (icon) { 
+        return (
+            <>
+            <button style={s_button} onClick={() => { openUrl(url) } }>
+                <figure style={s_icon} dangerouslySetInnerHTML={{ __html: icon }} />
+                {text}
+            </button>
+            </>
+        );
+    }
+    else {
+        return (
+            <>
+            <button style={s_button} onClick={() => { openUrl(url) } }>
+                {text}
+            </button>
+            </>
+        );
+    }
+
+}
+
+function CategoryName( { settings, name, icon }: { settings: Settings, name: string, icon?: string } ) {
+    const s_container = {
+        display: 'flex',
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: '0.75rem',
+        margin: '0 0 1rem 0',
+    } as React.CSSProperties
+
+    const s_text = {
+        fontSize: '1.85rem',
+        fontWeight: '600',
+        color: settings.HighContrastMode ? 'var(--high-contrast-text-color)' : 'var(--text-color)',
+    } as React.CSSProperties
+
+    const s_icon = {
+        aspectRatio: 1,
+        padding: '0',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        margin: '0',
+        height: '2rem',
+        width: 'auto',
+    } as React.CSSProperties
+
+    if (icon) {
+        return (
+            <div style={s_container}>
+                <figure style={s_icon} dangerouslySetInnerHTML={{ __html: icon }} />
+                <h2 style={s_text}>{name}</h2>
+            </div>
+        );
+    }
+    else {
+        return (
+            <div>
+                <h2 style={s_text}>{name}</h2>
+            </div>
+        );
+    }
+}
+
+function DividerLine( { settings }: { settings: Settings } ) {
+    const s_divider = {
+        width: '100%',
+        height: '1px',
+        backgroundColor: settings.HighContrastMode ? 'var(--high-contrast-text-color)' : 'var(--text-color)',
+        margin: '1rem 0',
+    } as React.CSSProperties
+
+    return (
+        <div style={s_divider} />
     );
 }
