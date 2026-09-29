@@ -152,9 +152,9 @@ function Viewport({ toggleLargeFontMode, current_advisory, active_view, settings
             case View.Home:
                 return <HomeView openAdvisory={openAdvisory} settings={settings} advisories={advisories} update_advisories={update_advisories} setView={setView} />
             case View.Advisories:
-                return <AdvisoriesView openAdvisory={openAdvisory} advisories={advisories} settings={settings} />
+                return <AdvisoriesView openAdvisory={openAdvisory} update_advisories={update_advisories} advisories={advisories} settings={settings} />
             case View.Tutorials:
-                return <TutorialsView />
+                return <TutorialsView settings={settings} />
             case View.Verifier:
                 return <VerifierView />
             case View.Settings:

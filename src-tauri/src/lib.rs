@@ -1,10 +1,14 @@
 use std::sync::Mutex;
 
-use crate::advisories::{get_advisories, update_advisories, Advisory};
+use crate::{
+    advisories::{Advisory, get_advisories, update_advisories},
+    tutorials::{Tutorial, update_tutorials, get_tutorials},
+};
 
 // =================================
 
 mod advisories;
+mod tutorials;
 
 // =================================
 
@@ -16,11 +20,13 @@ fn greet(name: &str) -> String {
 
 struct AppState {
     advisories: Mutex<Vec<Advisory>>,
+    tutorials: Mutex<Vec<Tutorial>>,
 }
 impl AppState {
     fn new() -> Self {
         Self {
             advisories: Mutex::new(Vec::new()),
+            tutorials: Mutex::new(Vec::new()),
         }
     }
 }
@@ -47,6 +53,8 @@ pub fn run() {
             greet,
             update_advisories,
             get_advisories,
+            update_tutorials,
+            get_tutorials,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

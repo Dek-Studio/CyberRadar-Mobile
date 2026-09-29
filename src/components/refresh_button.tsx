@@ -1,7 +1,8 @@
+import { useState } from "react";
 import RefreshSVG from "../assets/refresh.svg?raw";
 import { Settings } from "../interfaces.ts";
 
-function RefreshIcon( { className}: { className?: string } ) {
+function RefreshIcon( { className, id, rotation }: { id?: string, className?: string, rotation: number } ) {
     let svg: { __html: string | TrustedHTML };
     svg = { __html: RefreshSVG };
 
@@ -12,17 +13,25 @@ function RefreshIcon( { className}: { className?: string } ) {
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
+        rotate: `${rotation}deg`,
+        transition: 'all .76s ease-in-out'
     } as React.CSSProperties
 
 
     return (
         <>
-        <figure className={className} style={s_figure} dangerouslySetInnerHTML={svg} />
+        <figure className={className} id={id} style={s_figure} dangerouslySetInnerHTML={svg} />
         </>
     );
 }
 
 export function RefreshButton({ onClick, settings, top, left, bottom, right }: { onClick: () => void, settings: Settings, top?: string, left?: string, bottom?: string, right?: string }) {
+    const [rotation, setRotation] = useState(0);
+
+    function handleClick() {
+        onClick();
+        setRotation(rotation + 360);
+    }
 
     const s_button = {
         position: 'fixed',
@@ -46,8 +55,8 @@ export function RefreshButton({ onClick, settings, top, left, bottom, right }: {
 
     return (
         <>
-        <button style={s_button} onClick={onClick}>
-            <RefreshIcon />
+        <button id="refresh_button" style={s_button} onClick={handleClick}>
+            <RefreshIcon id="refresh_icon" rotation={rotation} />
         </button>
         </>
     );

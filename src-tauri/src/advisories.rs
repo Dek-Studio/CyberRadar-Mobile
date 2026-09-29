@@ -85,10 +85,6 @@ async fn fetch_advisories(client: &reqwest::Client) -> Result<Vec<Advisory>, Str
 pub async fn get_advisories(
     app_state: tauri::State<'_, AppState>,
 ) -> Result<Vec<Advisory>, String> {
-    // let advisories = match app_state.advisories.lock() {
-    //     Ok(guard) => guard,
-    //     Err(poisoned) => poisoned.into_inner(),
-    // };
     match app_state.advisories.lock() {
         Ok(guard) => {
             let advisories = guard.clone();

@@ -1,8 +1,9 @@
 import { AdvisoryData, Settings } from "../interfaces.ts";
 import { Advisory } from "../components/advisory.tsx";
 import FooterFiller from "../components/fillers.tsx";
+import { RefreshButton } from "../components/refresh_button.tsx";
 
-export function AdvisoriesView( { advisories, settings, openAdvisory }: { advisories: AdvisoryData[], settings: Settings, openAdvisory: (advisory_slug: string) => void } ) {
+export function AdvisoriesView( { advisories, settings, openAdvisory, update_advisories }: { update_advisories: () => Promise<void>, advisories: AdvisoryData[], settings: Settings, openAdvisory: (advisory_slug: string) => void } ) {
 
     const s_header_1 = {
         fontSize: '2.5rem',
@@ -30,6 +31,10 @@ export function AdvisoriesView( { advisories, settings, openAdvisory }: { adviso
         maskImage: settings.HighContrastMode ? 'linear-gradient(180deg,rgba(0, 0, 0, 1) 95%, rgba(0, 0, 0, 0) 98%)' : 'linear-gradient(to bottom, black 80%, transparent 98%)',
     } as React.CSSProperties
 
+    function handleRefresh(): void {
+        update_advisories();
+    }
+
     return (
         <>
         <div style={s_fade}>
@@ -45,6 +50,8 @@ export function AdvisoriesView( { advisories, settings, openAdvisory }: { adviso
 
             <FooterFiller />
         </div>
+
+        <RefreshButton onClick={handleRefresh} settings={settings} bottom="2rem" right="1.25rem" />
         </>
     );
 }
