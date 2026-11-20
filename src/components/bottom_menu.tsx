@@ -95,6 +95,10 @@ export function BottomMenu({ settings, active_view, advisories_fn, tutorials_fn,
         margin: '0px',
         fontWeight: '700',
         fontSize: '0.75rem',
+        whiteSpace: 'nowrap',
+        overflow: 'hidden',
+        textOverflow: 'ellipsis',
+        width: '100%',
         display: settings.ShowMenuNames ? 'block' : 'none',
     } as React.CSSProperties
 

@@ -156,7 +156,7 @@ function Viewport({ toggleLargeFontMode, current_advisory, active_view, settings
             case View.Tutorials:
                 return <TutorialsView settings={settings} />
             case View.Verifier:
-                return <VerifierView />
+                return <VerifierView settings={settings} />
             case View.Settings:
                 return <SettingsView toggleLargeFontMode={toggleLargeFontMode} settings={settings} toggleShowMenuNames={toggleMenuNames} toggleHighContrastMode={toggleHighContrastMode} />
             case View.Advisory:

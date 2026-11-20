@@ -5,6 +5,7 @@
         --text-color: #000000;
         --text-color-bright: #1f2937;
         --accent-color: #7A20BA;
+        --red-color: #bd1515;
         --purple-gradient: linear-gradient(65deg, #7A20BA 0%, #3C2B4D 100%);
         --background-mesh-gradient-image: 
             linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
@@ -20,6 +21,7 @@
         --text-color: #9ca3af;
         --text-color-bright: #dcdde0;
         --accent-color: #c084fc;
+        --red-color: #ff5f5f;
         --purple-gradient: linear-gradient(65deg, #a187f0 0%, #5f5299 100%);
         --background-mesh-gradient-image: 
                 linear-gradient(rgba(226, 218, 218, 0.035) 1px, transparent 1px),
@@ -36,5 +38,6 @@
 
     --high-contrast-background-color: #000000;
     --high-contrast-text-color: #ffff00;
+    --high-contrast-red-color: #ff0000;
     --high-contrast-accent-color: #ff00ff;
 }

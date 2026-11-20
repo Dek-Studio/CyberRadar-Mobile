@@ -22,21 +22,31 @@ export function SettingsView({ settings, toggleShowMenuNames, toggleHighContrast
     let s_h1 = {};
     if (settings.HighContrastMode) {
         s_h1 = {
-            fontSize: '2.5rem',
+            fontSize: '1.75rem',
             fontWeight: '900',
             display: 'inline-block',
             color: 'var(--high-contrast-accent-color)',
             margin: '1rem 0',
+            width: '100%',
+            whiteSpace: 'normal',
+            overflowWrap: 'break-word',  
+            wordBreak: 'break-word',     
+            hyphens: 'auto',
         }
     } else {
         s_h1 = {
-            fontSize: '2.5rem',
+            fontSize: '2.25rem',
             fontWeight: '900',
             background: settings.HighContrastMode ? 'var(--high-contrast-accent-color)' : 'var(--purple-gradient)',
             display: 'inline-block',
             WebkitBackgroundClip: 'text',
             WebkitTextFillColor: 'transparent',
             margin: '1rem 0',
+            width: '100%',
+            whiteSpace: 'normal',
+            overflowWrap: 'break-word',  
+            wordBreak: 'break-word',     
+            hyphens: 'auto',
         }
     }
     
@@ -108,6 +118,17 @@ function ToggleSetting({ settings, setting_name, setting_description, setting_va
         margin: '0 0 2.25rem 0',
     } as React.CSSProperties
     
+    const s_h3 = {
+        margin: 0,
+        padding: 0,
+        width: '100%',
+        whiteSpace: 'normal',
+        overflowWrap: 'break-word',  
+        wordBreak: 'break-word',     
+        hyphens: 'auto',
+        fontSize: '1.25rem',
+    } as React.CSSProperties
+
     const s_name_container = {
         display: 'flex',
         flexDirection: 'row',
@@ -120,7 +141,6 @@ function ToggleSetting({ settings, setting_name, setting_description, setting_va
     
     const s_description = {
         color: settings.HighContrastMode ? 'var(--high-contrast-text-color)' : 'var(--text-color)',
-        fontSize: '1.05rem',
         textAlign: 'justify',
         hyphens: 'auto',
         WebkitHyphens: 'auto',
@@ -134,7 +154,7 @@ function ToggleSetting({ settings, setting_name, setting_description, setting_va
         <div style={s_setting_container}>
             <div style={s_name_container}>
                 <ToggleSwitch is_on={setting_value} on_toggle={on_toggle} settings={settings} />
-                <h3 style={{ margin: 0, padding: 0 }}>{setting_name}</h3>
+                <h3 style={s_h3}>{setting_name}</h3>
             </div>
             <p style={s_description}>{setting_description}</p>
         </div>
@@ -255,9 +275,14 @@ function CategoryName( { settings, name, icon }: { settings: Settings, name: str
     } as React.CSSProperties
 
     const s_text = {
-        fontSize: '1.85rem',
+        fontSize: '1.5rem',
         fontWeight: '600',
         color: settings.HighContrastMode ? 'var(--high-contrast-text-color)' : 'var(--text-color)',
+        width: '100%',
+        whiteSpace: 'normal',
+        overflowWrap: 'break-word',  
+        wordBreak: 'break-word',     
+        hyphens: 'auto',
     } as React.CSSProperties
 
     const s_icon = {

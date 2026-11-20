@@ -21,6 +21,12 @@ export function HomeView( { settings, advisories, update_advisories, setView, op
         WebkitBackgroundClip: 'text',
         WebkitTextFillColor: 'transparent',
         margin: '1rem',
+        textAlign: 'center',
+        width: '100%',
+        whiteSpace: 'normal',
+        overflowWrap: 'break-word',  
+        wordBreak: 'break-word',     
+        hyphens: 'auto',
     } as React.CSSProperties
     const s_subtitle = {
         fontSize: '1.25rem',

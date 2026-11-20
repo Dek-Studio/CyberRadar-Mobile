@@ -52,7 +52,7 @@ async fn fetch_advisories(client: &reqwest::Client) -> Result<Vec<Advisory>, Str
     // ===============================================================
 
     match client
-        .get("https://api.arekmas.pl/advisories.json")
+        .get("https://api.cyberradar.fyi/advisories.json")
         .send()
         .await
     {
