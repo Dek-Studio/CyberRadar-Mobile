@@ -10,3 +10,11 @@ export interface AdvisoryData {
     description: string,
     publication_date: string,
 }
+
+export interface TutorialData {
+    title: string,
+    slug: string,
+    description: string,
+    difficulty: number,
+    content: string,
+}

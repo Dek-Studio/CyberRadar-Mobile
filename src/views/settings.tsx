@@ -4,12 +4,24 @@ import { Settings } from "../interfaces.ts";
 import packageInfo from "../../package.json";
 
 import { openUrl } from "@tauri-apps/plugin-opener";
+import { marked } from "marked";
 
 import GitHubSVG from "../assets/github_logo.svg?raw";
 import WebsiteSVG from "../assets/website.svg?raw";
 import CertSVG from "../assets/cert_logo.svg?raw";
 import StyleSVG from "../assets/style.svg?raw";
 import BugReportSVG from "../assets/bug_report.svg?raw";
+import surveySVG from "../assets/survey.svg?raw";
+import buyMeACoffeeSVG from "../assets/buymeacoffee.svg?raw";
+import gavelSvg from "../assets/gavel.svg?raw";
+import policySvg from "../assets/policy.svg?raw";
+
+import AboutText1 from "../assets/about_text_segments/1.md?raw";
+import AboutText2 from "../assets/about_text_segments/2.md?raw";
+import AboutText3 from "../assets/about_text_segments/3.md?raw";
+import AboutText4 from "../assets/about_text_segments/4.md?raw";
+import AboutText5 from "../assets/about_text_segments/5.md?raw";
+import AboutText6 from "../assets/about_text_segments/6.md?raw";
 
 interface SettingsViewProps {
     settings: Settings;
@@ -90,8 +102,23 @@ export function SettingsView({ settings, toggleShowMenuNames, toggleHighContrast
             <Url settings={settings} url="https://cyberradar.arekmas.pl" icon={WebsiteSVG} text="Wersja przeglądarkowa aplikacji" />
             <DividerLine settings={settings} />
             <section>
-                <Text settings={settings} text={`Wersja aplikacji: ${packageInfo.version}`} />
-                <Text settings={settings} text={"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Tortor ultricies lacus metus tempus nec mi. Ac lorem sollicitudin suspendisse suscipit et in posuere sapien magna mi tempor erat. Curabitur erat auctor purus etiam aliquam id nunc vitae pretium laoreet sagittis. Laoreet quis bibendum cursus nulla dui iaculis vivamus in lectus. Phasellus augue in sed ut ante pretium ut et sem. Amet ut at etiam leo dolor nunc finibus. Leo nunc tortor eget eget. Eleifend dignissim sit enim et vel curabitur donec ac mi auctor sapien nibh. Purus dolor aliquam porta ipsum turpis tristique dictum nam erat congue."} />
+                <Text settings={settings} text={`**Wersja aplikacji:** ${packageInfo.version}`} />
+                <Text settings={settings} text={AboutText1} />
+                <Text settings={settings} text={AboutText2} />
+                <Text settings={settings} text={AboutText3} />
+                <Text settings={settings} text={AboutText4} />
+                <Text settings={settings} text={AboutText5} />
+                <Url settings={settings} url="https://buymeacoffee.com/cyberradar" icon={buyMeACoffeeSVG} text="Wesprzyj projekt" important />
+                <Text settings={settings} text={AboutText6} />
+                <Url settings={settings} url="https://docs.google.com/forms/d/e/1FAIpQLSdHtFpCcaiPr_F757Fu8kBLQ7lVptsNWJtR3nCS3jClH8Ebvg/viewform?usp=dialog" icon={surveySVG} text="Ankieta użytkowników" important />
+            </section>
+            <DividerLine settings={settings} />
+            <section>
+                <Url settings={settings} url="https://cyberradar.fyi/regulamin" icon={gavelSvg} text="Regulamin" />
+                <Url settings={settings} url="https://cyberradar.fyi/polityka-prywatnosci" icon={policySvg} text="Polityka prywatności" />
+            </section>
+            <DividerLine settings={settings} />
+            <section>
                 <Url settings={settings} url="https://github.com/Dek-Studio/CyberRadar-Mobile" icon={GitHubSVG} text="Repozytorium aplikacji mobilnej" />
                 <Url settings={settings} url="https://github.com/Dek-Studio/CyberRadar-Web" icon={GitHubSVG} text="Repozytorium aplikacji przeglądarkowej" />
                 <Url settings={settings} url="https://github.com/Dek-Studio/CyberRadar-Backend" icon={GitHubSVG} text="Repozytorium serwera API" />
@@ -164,7 +191,7 @@ function ToggleSetting({ settings, setting_name, setting_description, setting_va
 function Text( { settings, text }: { settings: Settings, text: string } ) {
     const s_text = {
         color: settings.HighContrastMode ? 'var(--high-contrast-text-color)' : 'var(--text-color)',
-        fontSize: '1.15rem',
+        fontSize: '1rem',
         textAlign: 'justify',
         hyphens: 'auto',
         WebkitHyphens: 'auto',
@@ -174,8 +201,10 @@ function Text( { settings, text }: { settings: Settings, text: string } ) {
         margin: '1rem 0 1rem 0',
     } as React.CSSProperties
 
+    const parsed_text = marked.parse(text);
+
     return (
-        <p style={s_text}>{text}</p>
+        <p className={settings.HighContrastMode ? 'high-contrast-markdown-container' : 'markdown-container'} style={s_text} dangerouslySetInnerHTML={{ __html: parsed_text }} />
     );
 }
 

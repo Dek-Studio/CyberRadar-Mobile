@@ -5,4 +5,5 @@ export enum View {
     Verifier,
     Settings,
     Advisory,
+    Tutorial,
 }

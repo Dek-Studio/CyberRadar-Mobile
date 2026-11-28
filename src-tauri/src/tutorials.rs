@@ -1,9 +1,8 @@
-use std::{error::Error, vec};
+use std::error::Error;
 
 use serde::{Deserialize, Serialize};
-use tauri::http::response;
 
-use crate::{AppState, tutorials};
+use crate::AppState;
 
 // ===============================
 
@@ -12,6 +11,7 @@ pub struct Tutorial {
     pub title: String,
     pub slug: String,
     pub description: String,
+    pub difficulty: i32,
     pub content: String,
 }
 #[derive(Serialize, Deserialize, Clone, Debug)]
@@ -19,6 +19,7 @@ pub struct TutorialData {
     pub title: String,
     pub slug: String,
     pub description: String,
+    pub difficulty: i32,
 }
 
 #[tauri::command]
@@ -53,6 +54,7 @@ pub async fn fetch_tutorials(client: &reqwest::Client) -> Result<Vec<Tutorial>, 
                     title: data.title,
                     slug:data.slug,
                     description: data.description,
+                    difficulty: data.difficulty,
                     content: content,
                 }
             }

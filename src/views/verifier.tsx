@@ -332,6 +332,8 @@ function VerifierInputBox({
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
+
+        filter: isChecking ? `brightness(0.6)` : `none`,
     } as React.CSSProperties;
 
     const s_unavailable = {
@@ -367,13 +369,15 @@ function VerifierInputBox({
     };
 
     const handleCheck = () => {
-        const query =
-            mode === VerifierMode.Message
-                ? (textareaRef.current?.value ?? "")
-                : (inputRef.current?.value ?? "");
-        setCheckResult(null);
-        setCheckResultCategories(null);
-        check(query, setCheckResult, setCheckResultCategories, setIsChecking, mode);
+        if (!isChecking) {
+            const query =
+                mode === VerifierMode.Message
+                    ? (textareaRef.current?.value ?? "")
+                    : (inputRef.current?.value ?? "");
+            setCheckResult(null);
+            setCheckResultCategories(null);
+            check(query, setCheckResult, setCheckResultCategories, setIsChecking, mode);
+        }
     };
 
     return (
@@ -536,7 +540,6 @@ async function check(
     setIsChecking: React.Dispatch<React.SetStateAction<boolean>>,
     mode: VerifierMode,
 ) {
-    // alert("check");
     // setCheckResult(query);
     setIsChecking(true);
 
@@ -544,7 +547,6 @@ async function check(
         case VerifierMode.Message: {
             try {
                 const [categories, score] = await invoke<[string[], number]>('check_msg', { payload: query });
-                alert(`Categories: ${categories}, Score: ${score}`);
                 if (score >= 7) {
                     setCheckResult("100-msg");
                     setCheckResultCategories(categories);
@@ -580,7 +582,6 @@ async function check(
         case VerifierMode.Url: {
             try {
                 const response = await invoke<string>('check_url', { payload: query });
-                alert("Got Response!");
                 
                 switch (response) {
                     case "dangerous":

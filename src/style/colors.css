@@ -6,6 +6,7 @@
         --text-color-bright: #1f2937;
         --accent-color: #7A20BA;
         --red-color: #bd1515;
+        --yellow-color: hsl(69, 80%, 41%);
         --green-color: hsl(136, 80%, 41%);
         --purple-gradient: linear-gradient(65deg, #7A20BA 0%, #3C2B4D 100%);
         --background-mesh-gradient-image: 
@@ -23,6 +24,7 @@
         --text-color-bright: #dcdde0;
         --accent-color: #c084fc;
         --red-color: #ff5f5f;
+        --yellow-color: hsl(69, 100%, 69%);
         --green-color: hsl(136, 100%, 69%);
         --purple-gradient: linear-gradient(65deg, #a187f0 0%, #5f5299 100%);
         --background-mesh-gradient-image: 

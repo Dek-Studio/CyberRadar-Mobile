@@ -9,7 +9,7 @@ import { View } from "./enums.ts";
 
 import { BottomMenu } from "./components/bottom_menu.tsx";
 
-import { Settings } from "./interfaces.ts";
+import { Settings, TutorialData } from "./interfaces.ts";
 import { AdvisoryData } from "./interfaces.ts";
 
 import { HomeView } from "./views/home.tsx";
@@ -18,6 +18,7 @@ import { TutorialsView } from "./views/tutorials.tsx";
 import { VerifierView } from "./views/verifier.tsx";
 import { SettingsView } from "./views/settings.tsx";
 import { AdvisoryView } from "./views/advisory.tsx";
+import { TutorialView } from "./views/tutorial.tsx";
 
 // =========================================
 // App contents
@@ -30,8 +31,10 @@ function App() {
         LargeFontMode: false,
     });
     const [advisories, setAdvisories] = useState<AdvisoryData[]>([]);
+    const [tutorials, setTutorials] = useState<TutorialData[]>([]);
     const [previousView, setPreviousView] = useState<View>(View.Home);
     const [currentAdvisory, setCurrentAdvisory] = useState<AdvisoryData | null>(null);
+    const [currentTutorial, setCurrentTutorial] = useState<TutorialData | null>(null);
 
     document.documentElement.style.fontSize = settings.LargeFontMode ? '130%' : '100%';
 
@@ -49,6 +52,21 @@ function App() {
             setView(View.Advisory);
         } else {
             console.error(`Advisory with slug ${advisory_slug} not found.`);
+        }
+    }
+
+    function openTutorial(tutorial_slug: string) {
+        alert(`OPEN TUTORIAL: ${tutorial_slug}`);
+        setPreviousView(view);
+
+        const tutorial = tutorials.find(t => t.slug === tutorial_slug);
+
+        if (tutorial) {
+            setCurrentTutorial(tutorial);
+            setPreviousView(view);
+            setView(View.Tutorial);
+        } else {
+            console.error(`Tutorial with slug ${tutorial_slug} not found.`);
         }
     }
 
@@ -110,15 +128,32 @@ function App() {
         }
     }
 
+    async function refreshTutorials() {
+        try {
+            // 1. Tell Rust to fetch the latest network data and save it to state
+            await invoke("update_tutorials");
+
+            // 2. ONLY after that finishes, grab the updated state from Rust
+            const fetched_tutorials = await invoke<TutorialData[]>("get_tutorials");
+
+            console.log("Fetched tutorials:", fetched_tutorials);
+            setTutorials(fetched_tutorials);
+        } catch (e) {
+            // This catch block will successfully catch errors from either invoke call!
+            console.error("Failed to update or load tutorials with error:", e);
+        }
+    }
+
     useEffect(() => {
         refreshAdvisories();
+        refreshTutorials();
     }, [])
 
 
     return (
         <>
         <div style={s_app} className="App">
-            <Viewport toggleLargeFontMode={toggleLargeFontMode} go_back={goBack} current_advisory={currentAdvisory} openAdvisory={openAdvisory} active_view={view} settings={settings} advisories={advisories} toggleMenuNames={toggleMenuNames} toggleHighContrastMode={toggleHighContrastMode} update_advisories={refreshAdvisories} setView={setView}></Viewport>
+            <Viewport currentTutorial={currentTutorial} openTutorial={openTutorial} tutorials={tutorials} toggleLargeFontMode={toggleLargeFontMode} go_back={goBack} current_advisory={currentAdvisory} openAdvisory={openAdvisory} active_view={view} settings={settings} advisories={advisories} toggleMenuNames={toggleMenuNames} toggleHighContrastMode={toggleHighContrastMode} update_advisories={refreshAdvisories} setView={setView}></Viewport>
             <BottomMenu settings={settings} active_view={view} home_fn={setViewHome} advisories_fn={setViewAdvisories} tutorials_fn={setViewTutorials} verifier_fn={setViewVerifier} settings_fn={setViewSettings} />
         </div>
         </>
@@ -137,8 +172,11 @@ interface viewportProps {
     current_advisory: AdvisoryData | null;
     go_back: () => void;
     toggleLargeFontMode: () => void;
+    tutorials: TutorialData[];
+    openTutorial: (tutorial_slug: string) => void;
+    currentTutorial: TutorialData | null;
 }
-function Viewport({ toggleLargeFontMode, current_advisory, active_view, settings, advisories, toggleMenuNames, toggleHighContrastMode, update_advisories, setView, openAdvisory, go_back }: viewportProps) {
+function Viewport({ currentTutorial, toggleLargeFontMode, current_advisory, active_view, settings, advisories, toggleMenuNames, toggleHighContrastMode, update_advisories, setView, openAdvisory, go_back, tutorials, openTutorial }: viewportProps) {
 
     const s_main = {
         position: 'relative',
@@ -154,13 +192,15 @@ function Viewport({ toggleLargeFontMode, current_advisory, active_view, settings
             case View.Advisories:
                 return <AdvisoriesView openAdvisory={openAdvisory} update_advisories={update_advisories} advisories={advisories} settings={settings} />
             case View.Tutorials:
-                return <TutorialsView settings={settings} />
+                return <TutorialsView settings={settings} tutorials={tutorials} openTutorial={openTutorial} />
             case View.Verifier:
                 return <VerifierView settings={settings} />
             case View.Settings:
                 return <SettingsView toggleLargeFontMode={toggleLargeFontMode} settings={settings} toggleShowMenuNames={toggleMenuNames} toggleHighContrastMode={toggleHighContrastMode} />
             case View.Advisory:
                 return <AdvisoryView settings={settings} go_back={go_back} advisory_data={current_advisory} />
+            case View.Tutorial:
+                return <TutorialView settings={settings} go_back={go_back} tutorial_data={currentTutorial} />
         }
     }
 

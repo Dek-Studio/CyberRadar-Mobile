@@ -1,9 +1,10 @@
 import { invoke } from "@tauri-apps/api/core";
 import FooterFiller from "../components/fillers";
 import { RefreshButton } from "../components/refresh_button";
-import { Settings } from "../interfaces";
+import { Settings, TutorialData } from "../interfaces";
+import { Tutorial } from "../components/tutorial";
 
-export function TutorialsView( { settings }: { settings: Settings } ) {
+export function TutorialsView( { settings, tutorials, openTutorial }: { settings: Settings, tutorials: TutorialData[], openTutorial: (tutorial_slug: string) => void } ) {
 
     const s_header_1 = {
         fontSize: '2.5rem',
@@ -42,6 +43,11 @@ export function TutorialsView( { settings }: { settings: Settings } ) {
             <h1 style={s_header_1}>Poradniki</h1>
             <p style={s_subtitle}>Praktyczne poradniki i instrukcje krok po kroku, które pomogą Ci skutecznie zabezpieczyć urządzenia oraz bezpiecznie poruszać się w cyfrowym świecie.</p>
             
+            {
+                tutorials.map((tutorial, index)=> (
+                    <Tutorial key={index} settings={settings} tutorial={tutorial} openTutorial={openTutorial} />
+                ))
+            }
 
             <FooterFiller />
         </div>
