@@ -3,12 +3,14 @@ use std::sync::Mutex;
 use crate::{
     advisories::{Advisory, get_advisories, update_advisories},
     tutorials::{Tutorial, update_tutorials, get_tutorials},
+    verifier::{check_msg,  check_url},
 };
 
 // =================================
 
 mod advisories;
 mod tutorials;
+mod verifier;
 
 // =================================
 
@@ -55,6 +57,8 @@ pub fn run() {
             get_advisories,
             update_tutorials,
             get_tutorials,
+            check_url,
+            check_msg,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
