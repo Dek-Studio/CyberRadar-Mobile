@@ -4,6 +4,7 @@ import { invoke } from "@tauri-apps/api/core";
 
 import "./style/style.css";
 import "./style/colors.css";
+import "./style/markdown.css";
 
 import { View } from "./enums.ts";
 
@@ -56,7 +57,6 @@ function App() {
     }
 
     function openTutorial(tutorial_slug: string) {
-        alert(`OPEN TUTORIAL: ${tutorial_slug}`);
         setPreviousView(view);
 
         const tutorial = tutorials.find(t => t.slug === tutorial_slug);

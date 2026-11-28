@@ -9,7 +9,18 @@ marked.use(
     {
         pedantic: false,
         gfm: true,
-        breaks: false
+        breaks: false,
+        hooks: {
+            postprocess(html) {
+                return html
+                    // @ts-expect-error -- This just works, don't mind the error
+                    .replaceAll("Note", "Informacja")
+                    .replaceAll("Tip", "Wskazówka")
+                    .replaceAll("Important", "Ważne")
+                    .replaceAll("Warning", "Uwaga")
+                    .replaceAll("Caution", "Uwaga!");
+            }
+        },
     }
 );
 

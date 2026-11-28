@@ -8,6 +8,7 @@
         --red-color: #bd1515;
         --yellow-color: hsl(69, 80%, 41%);
         --green-color: hsl(136, 80%, 41%);
+        --blue-color: hsl(220, 80%, 41%);
         --purple-gradient: linear-gradient(65deg, #7A20BA 0%, #3C2B4D 100%);
         --background-mesh-gradient-image: 
             linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
@@ -23,9 +24,12 @@
         --text-color: #9ca3af;
         --text-color-bright: #dcdde0;
         --accent-color: #c084fc;
-        --red-color: #ff5f5f;
+
+        --red-color: hsl(0, 100%, 69%);
         --yellow-color: hsl(69, 100%, 69%);
         --green-color: hsl(136, 100%, 69%);
+        --blue-color: hsl(220, 100%, 69%);
+        
         --purple-gradient: linear-gradient(65deg, #a187f0 0%, #5f5299 100%);
         --background-mesh-gradient-image: 
                 linear-gradient(rgba(226, 218, 218, 0.035) 1px, transparent 1px),
@@ -42,6 +46,11 @@
 
     --high-contrast-background-color: #000000;
     --high-contrast-text-color: #ffff00;
-    --high-contrast-red-color: #ff0000;
+    
+    --high-contrast-red-color: hsl(0, 100%, 50%);
+    --high-contrast-yellow-color: hsl(69, 100%, 50%);
+    --high-contrast-green-color: hsl(136, 100%, 50%);
+    --high-contrast-blue-color: hsl(200, 100%, 50%);
+    
     --high-contrast-accent-color: #ff00ff;
 }

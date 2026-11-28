@@ -1,0 +1,197 @@
+.markdown-container {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--text-color);
+    text-align: justify;
+
+    & .tutorial-difficulty-easy {
+        color: var(--green-color);
+        &::before {
+            content: "";
+            display: inline-block;
+            width: 1.5rem;
+            height: 1.5rem;
+            background-color: currentColor;
+            mask: url(../assets/difficulty1.svg) center / contain no-repeat;
+        }
+    }
+    & .tutorial-difficulty-medium {
+        color: var(--yellow-color);
+        &::before {
+            content: "";
+            display: inline-block;
+            width: 1.5rem;
+            height: 1.5rem;
+            background-color: currentColor;
+            mask: url(../assets/difficulty2.svg) center / contain no-repeat;
+        }
+    }
+    & .tutorial-difficulty-hard {
+        color: var(--red-color);
+        &::before {
+            content: "";
+            display: inline-block;
+            width: 1.5rem;
+            height: 1.5rem;
+            background-color: currentColor;
+            mask: url(../assets/difficulty3.svg) center / contain no-repeat;
+        }
+    }
+
+    & h1, & h2, & h3, & h4, & h5, & h6 {
+        font-weight: bold;
+        margin-top: 1.75rem;
+        margin-bottom: 0.5rem;
+        color: var(--text-color-bright);
+    }
+
+    & ul {
+        list-style-type: disc;
+        padding-left: 1.5rem;
+
+        & li {
+            margin-bottom: 0.5rem;
+        }
+
+        & li::marker {
+            color: var(--accent-color);
+        }
+    }
+
+    & blockquote {
+        --quote-color: var(--text-color);
+        width: calc(100% - 2rem);
+        padding-left: 1rem;
+        margin-left: .5rem;
+        
+        border-left: 4px solid var(--quote-color);
+        background: linear-gradient(90deg, color-mix(in srgb, var(--quote-color) 35%, transparent), transparent 5%);
+        color: var(--text-color-bright);
+    }
+
+    & .markdown-alert {
+        --quote-color: var(--text-color);
+        width: calc(100% - 2rem);
+        padding-left: 1rem;
+        margin-left: .5rem;
+        
+        border-left: 4px solid var(--quote-color);
+        background: linear-gradient(90deg, color-mix(in srgb, var(--quote-color) 35%, transparent), transparent 5%);
+        color: var(--text-color-bright);
+
+        & p {
+            margin: 0;
+        }
+
+        & .markdown-alert-title {
+            color: var(--quote-color);
+            font-weight: bold;
+            font-size: 1.15rem;
+            margin-bottom: .5rem;
+
+            & svg {
+                fill: currentColor;
+                margin-right: .5rem;
+                transform: translateY(15%);
+            }
+        }
+    }
+
+    & .markdown-alert-note {
+        --quote-color: var(--blue-color);
+    }
+    & .markdown-alert-tip {
+        --quote-color: var(--green-color);
+    }
+    & .markdown-alert-important {
+        --quote-color: var(--accent-color);
+    }
+    & .markdown-alert-warning {
+        --quote-color: var(--yellow-color);
+    }
+    & .markdown-alert-caution {
+        --quote-color: var(--red-color);
+    }
+}
+
+.high-contrast-markdown-container {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--high-contrast-text-color);
+    text-align: justify;
+
+    & h1, & h2, & h3, & h4, & h5, & h6 {
+        font-weight: bold;
+        margin-top: 1.75rem;
+        margin-bottom: 0.5rem;
+        color: var(--high-contrast-accent-color);
+    }
+
+    & ul {
+        list-style-type: disc;
+        padding-left: 1.5rem;
+
+        & li {
+            margin-bottom: 0.5rem;
+        }
+
+        & li::marker {
+            color: var(--high-contrast-accent-color);
+        }
+    }
+
+    & blockquote {
+        --quote-color: var(--high-contrast-text-color);
+        width: calc(100% - 2rem);
+        padding-left: 1rem;
+        margin-left: .5rem;
+        
+        border-left: 4px solid var(--quote-color);
+        background: linear-gradient(90deg, color-mix(in srgb, var(--quote-color) 35%, transparent), transparent 5%);
+        color: var(--high-contrast-text-color);
+    }
+
+    & .markdown-alert {
+        --quote-color: var(--high-contrast-text-color);
+        width: calc(100% - 2rem);
+        padding-left: 1rem;
+        margin-left: .5rem;
+        
+        border-left: 4px solid var(--quote-color);
+        background: linear-gradient(90deg, color-mix(in srgb, var(--quote-color) 35%, transparent), transparent 5%);
+        color: var(--high-contrast-text-color-bright);
+
+        & p {
+            margin: 0;
+        }
+
+        & .markdown-alert-title {
+            color: var(--quote-color);
+            font-weight: bold;
+            font-size: 1.15rem;
+            margin-bottom: .5rem;
+
+            & svg {
+                fill: currentColor;
+                margin-right: .5rem;
+                transform: translateY(15%);
+            }
+        }
+    }
+
+    & .markdown-alert-note {
+        --quote-color: var(--high-contrast-blue-color);
+    }
+    & .markdown-alert-tip {
+        --quote-color: var(--high-contrast-green-color);
+    }
+    & .markdown-alert-important {
+        --quote-color: var(--high-contrast-accent-color);
+    }
+    & .markdown-alert-warning {
+        --quote-color: var(--high-contrast-yellow-color);
+    }
+    & .markdown-alert-caution {
+        --quote-color: var(--high-contrast-red-color);
+    }
+}

@@ -71,17 +71,17 @@ function renderTutorialContent(settings: Settings, content: string) {
     // @ts-expect-error -- This just works, don't mind the error
     let cleaned_content = content.replaceAll("⭐",
         settings.HighContrastMode ?
-        `<svg style="transform: translateY(0.3rem); color: var(--high-contrast-accent-color);" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="var(--high-contrast-accent-color)"><path d="M5.83,21l1.63-7.03L2,9.25L9.2,8.63L12,2l2.8,6.63L22,9.25l-5.45,4.72L18.18,21L12,17.27L5.83,21Z"/></svg>`
-        : `<svg style="transform: translateY(0.3rem); color: var(--yellow-color);" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="currentColor"><path d="M5.83,21l1.63-7.03L2,9.25L9.2,8.63L12,2l2.8,6.63L22,9.25l-5.45,4.72L18.18,21L12,17.27L5.83,21Z"/></svg>`
+        `<svg style="margin: 0; padding: 0; margin-top: -1rem; transform: translateY(0.3rem); color: var(--high-contrast-accent-color);" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="var(--high-contrast-accent-color)"><path d="M5.83,21l1.63-7.03L2,9.25L9.2,8.63L12,2l2.8,6.63L22,9.25l-5.45,4.72L18.18,21L12,17.27L5.83,21Z"/></svg>`
+        : `<svg style="margin: 0; padding: 0; margin-top: -1rem; transform: translateY(0.3rem); color: var(--yellow-color);" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="currentColor"><path d="M5.83,21l1.63-7.03L2,9.25L9.2,8.63L12,2l2.8,6.63L22,9.25l-5.45,4.72L18.18,21L12,17.27L5.83,21Z"/></svg>`
     );
     cleaned_content = cleaned_content.replaceAll(" ◦",
         settings.HighContrastMode ?
-        `<svg style="transform: translateY(0.3rem); color: var(--hight-contrast-text-color);" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="currentColor"><path d="M8.85,16.83L12,14.93l3.15,1.93l-0.82-3.6l2.78-2.4l-3.65-0.33L12,7.13L10.55,10.5L6.9,10.83l2.78,2.43L8.85,16.83ZM5.83,21l1.63-7.03L2,9.25L9.2,8.63L12,2l2.8,6.63L22,9.25l-5.45,4.72L18.18,21L12,17.27L5.83,21ZM12,12.25Z"/></svg>`
-        : `<svg style="transform: translateY(0.3rem); color: var(--text-color);" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="currentColor"><path d="M8.85,16.83L12,14.93l3.15,1.93l-0.82-3.6l2.78-2.4l-3.65-0.33L12,7.13L10.55,10.5L6.9,10.83l2.78,2.43L8.85,16.83ZM5.83,21l1.63-7.03L2,9.25L9.2,8.63L12,2l2.8,6.63L22,9.25l-5.45,4.72L18.18,21L12,17.27L5.83,21ZM12,12.25Z"/></svg>`
+        `<svg style="margin: 0; padding: 0; margin-top: -1rem; transform: translateY(0.3rem); color: var(--hight-contrast-text-color);" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="currentColor"><path d="M8.85,16.83L12,14.93l3.15,1.93l-0.82-3.6l2.78-2.4l-3.65-0.33L12,7.13L10.55,10.5L6.9,10.83l2.78,2.43L8.85,16.83ZM5.83,21l1.63-7.03L2,9.25L9.2,8.63L12,2l2.8,6.63L22,9.25l-5.45,4.72L18.18,21L12,17.27L5.83,21ZM12,12.25Z"/></svg>`
+        : `<svg style="margin: 0; padding: 0; margin-top: -1rem; transform: translateY(0.3rem); color: var(--text-color);" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="currentColor"><path d="M8.85,16.83L12,14.93l3.15,1.93l-0.82-3.6l2.78-2.4l-3.65-0.33L12,7.13L10.55,10.5L6.9,10.83l2.78,2.43L8.85,16.83ZM5.83,21l1.63-7.03L2,9.25L9.2,8.63L12,2l2.8,6.63L22,9.25l-5.45,4.72L18.18,21L12,17.27L5.83,21ZM12,12.25Z"/></svg>`
     );
     const parsed_content = marked.parse(cleaned_content);
 
     return (
-        <section className="markdown-formatted-text" dangerouslySetInnerHTML={{ __html: parsed_content }} />
+        <section className={settings.HighContrastMode ? 'high-contrast-markdown-container' : 'markdown-container'} dangerouslySetInnerHTML={{ __html: parsed_content }} />
     );
 }
