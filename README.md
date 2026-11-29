@@ -17,8 +17,8 @@ This app depends on [**CyberRadar Backend API server**](https://github.com/Dek-S
 * `.apk` from release:
   * Download `.apk` file from [latest GitHub release](https://github.com/Dek-Studio/CyberRadar-Mobile/releases/latest).
   * Open the `.apk` on your phone and follow instructions.
-  > [!CAUTION]
-  > Due to latest changes to verified developer policy of Android you might not be able to install this `.apk`. If so enable *Allow apps from unverified developers* in *Developer options*.
+> [!CAUTION]
+> Due to latest changes to verified developer policy of Android you might not be able to install this `.apk`. If so enable *Allow apps from unverified developers* in *Developer options*.
 
 
 
