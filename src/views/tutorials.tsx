@@ -1,4 +1,3 @@
-import { invoke } from "@tauri-apps/api/core";
 import FooterFiller from "../components/fillers";
 import { RefreshButton } from "../components/refresh_button";
 import { Settings, TutorialData } from "../interfaces";

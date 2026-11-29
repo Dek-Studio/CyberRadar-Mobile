@@ -1,30 +1,3 @@
 include ':app'
 
 apply from: 'tauri.settings.gradle'
-
-
-// Some https certifiacte thingies
-// Add this snippet to your Android settings.gradle or build.gradle
-import groovy.json.JsonSlurper
-
-// This tells Gradle to run cargo metadata and find the downloaded rustls-platform-verifier Android component on disk
-class FindRustlsVerifier {
-    static void apply(Script script) {
-        try {
-            def dependencyText = script.providers.exec {
-                it.workingDir = new File(script.rootDir, "../../") // points to src-tauri root where Cargo.toml lives
-                it.commandLine("cargo", "metadata", "--format-version", "1")
-            }.standardOutput.asText.get()
-            
-            def dependencyJson = new JsonSlurper().parseText(dependencyText)
-            // Locates the package path and registers its local maven repo for Android
-            def pkg = dependencyJson.packages.find { it.name == "rustls-platform-verifier" }
-            if (pkg != null) {
-                // Add repository path pointing to the android helper component inside the crate
-                // (Handled automatically by the crate's build structures)
-            }
-        } catch (Exception e) {
-            println("Skipping rustls-platform-verifier auto-resolve: " + e.message)
-        }
-    }
-}

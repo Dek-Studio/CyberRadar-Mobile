@@ -422,30 +422,6 @@ function VerifierInputBox({
 }
 
 function VerifierResult({ settings, checkResult, checkResultCategories }: { settings: Settings, checkResult: string | null, checkResultCategories: string[] | null }) {
-    const s_result_box_style_default = {
-        display: checkResult !== null ? `block` : `none`,
-
-        background: settings.HighContrastMode
-            ? "var(--high-contrast-accent-color)"
-            : "transparent",
-        backdropFilter: settings.HighContrastMode ? "" : "blur(1.5rem)",
-        backgroundColor: settings.HighContrastMode
-            ? "var(--high-contrast-background-color)"
-            : "color-mix(in srgb, var(--text-color) 3%, transparent)",
-        boxShadow: settings.HighContrastMode
-            ? "0 0 0 2px var(--high-contrast-text-color)"
-            : "inset 0 0 12px .5px color-mix(in srgb, var(--text-color) 80%, transparent)",
-        borderRadius: ".5rem",
-        color: "var(--text-color-bright)",
-        width: "85%",
-        flexGrow: 1,
-        fontSize: "1rem",
-        padding: "10px",
-        resize: "vertical",
-        minHeight: "7rem",
-
-    } as React.CSSProperties;
-
     const s_center = {
         display: "flex",
         flexDirection: "column",

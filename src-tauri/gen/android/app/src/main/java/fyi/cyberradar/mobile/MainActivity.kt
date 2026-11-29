@@ -1,4 +1,4 @@
-package pl.arekmas.cyberradar
+package fyi.cyberradar.mobile
 
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge

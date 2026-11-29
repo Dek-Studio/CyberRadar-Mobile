@@ -99,7 +99,7 @@ export function SettingsView({ settings, toggleShowMenuNames, toggleHighContrast
             </section>
             <DividerLine settings={settings} />
             <Url settings={settings} url="https://github.com/Dek-Studio/CyberRadar-Mobile/issues/new" icon={BugReportSVG} text="Zgłaszanie błędów w aplikacji" important />
-            <Url settings={settings} url="https://cyberradar.arekmas.pl" icon={WebsiteSVG} text="Wersja przeglądarkowa aplikacji" />
+            <Url settings={settings} url="https://cyberradar.fyi" icon={WebsiteSVG} text="Wersja przeglądarkowa aplikacji" />
             <DividerLine settings={settings} />
             <section>
                 <Text settings={settings} text={`**Wersja aplikacji:** ${packageInfo.version}`} />
