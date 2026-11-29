@@ -4,7 +4,7 @@ import { RefreshButton } from "../components/refresh_button";
 import { Settings, TutorialData } from "../interfaces";
 import { Tutorial } from "../components/tutorial";
 
-export function TutorialsView( { settings, tutorials, openTutorial }: { settings: Settings, tutorials: TutorialData[], openTutorial: (tutorial_slug: string) => void } ) {
+export function TutorialsView( { settings, tutorials, openTutorial, update_tutorials }: { update_tutorials: () => void, settings: Settings, tutorials: TutorialData[], openTutorial: (tutorial_slug: string) => void } ) {
 
     const s_header_1 = {
         fontSize: '2.5rem',
@@ -33,8 +33,7 @@ export function TutorialsView( { settings, tutorials, openTutorial }: { settings
     } as React.CSSProperties
 
     function handleRefresh() {
-        alert("Tutaj będzie funkcja odświeżania samouczków.");
-        invoke('update_tutorials');
+        update_tutorials();
     }
 
     return (

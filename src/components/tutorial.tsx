@@ -23,12 +23,20 @@ export function Tutorial({settings, tutorial, openTutorial}: {settings: Settings
         3: 'var(--red-color)',
     };
 
+    const currentDiffColor = difficultyColors[tutorial.difficulty as keyof typeof difficultyColors] || 'var(--accent-color)';
+
     const s_difficulty = {
         fontSize: '0.9rem',
-        fontWeight: '400',
-        color: settings.HighContrastMode ?
+        fontWeight: '750',
+        borderColor: settings.HighContrastMode ?
+        'transparent'
+        : currentDiffColor,
+        backgroundColor: settings.HighContrastMode ?
             'var(--high-contrast-accent-color)'
-            : difficultyColors[tutorial.difficulty as keyof typeof difficultyColors] || 'var(--accent-color)',
+            : `color-mix(in srgb, ${currentDiffColor} 50%, transparent)`,
+        color: settings.HighContrastMode ?
+            'var(--high-contrast-background-color)'
+            : 'var(--background-color)',
         margin: '0 0 0.15rem 0',
     } as React.CSSProperties
 
@@ -53,7 +61,7 @@ export function Tutorial({settings, tutorial, openTutorial}: {settings: Settings
     return (
         <>
         <div style={s_container} onClick={handleClick}>
-            <p style={s_difficulty}>{renderDifficulty(tutorial.difficulty)}</p>
+            <p className="tutorial-difficulty-pill" style={s_difficulty}>{renderDifficulty(tutorial.difficulty)}</p>
             <h2 style={s_title}> {tutorial.title} </h2>
             <p style={s_lead}> {tutorial.description} </p>
         </div>
@@ -63,16 +71,18 @@ export function Tutorial({settings, tutorial, openTutorial}: {settings: Settings
 
 function renderDifficulty(difficulty: number): ReactNode {
     const s_svg = {
-        transform: 'translateY(4px)',
+        transform: 'translateY(-0.5px) scale(.7)',
+        margin: 0,
+        padding: 0,
     } as React.CSSProperties;
 
     switch (difficulty) {
         case 1:
-            return <><svg style={s_svg} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="currentColor"><path d="M5,20V14H8v6H5Z"/></svg> Łatwy</>; 
+            return <><span><svg style={s_svg} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="currentColor"><path d="M5,20V14H8v6H5Z"/></svg> Łatwy</span></>; 
         case 2:
-            return <><svg style={s_svg} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="currentColor"><path d="M5,20V14H8v6H5Zm6,0V9h3V20H11Z"/></svg> Średni</>;
+            return <><span><svg style={s_svg} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="currentColor"><path d="M5,20V14H8v6H5Zm6,0V9h3V20H11Z"/></svg> Średni</span></>;
         case 3:
-            return <><svg style={s_svg} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="currentColor"><path d="M5,20V14H8v6H5Zm6,0V9h3V20H11Zm6,0V4h3V20H17Z"/></svg> Trudny</>;
+            return <><span><svg style={s_svg} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="currentColor"><path d="M5,20V14H8v6H5Zm6,0V9h3V20H11Zm6,0V4h3V20H17Z"/></svg> Trudny</span></>;
         default:
             return null;
     }

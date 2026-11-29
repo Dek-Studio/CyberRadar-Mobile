@@ -5,10 +5,13 @@
         --text-color: #000000;
         --text-color-bright: #1f2937;
         --accent-color: #7A20BA;
-        --red-color: #bd1515;
-        --yellow-color: hsl(69, 80%, 41%);
-        --green-color: hsl(136, 80%, 41%);
-        --blue-color: hsl(220, 80%, 41%);
+
+        --red-color: hsl(0, 85%, 48%);
+        --orange-color: hsl(22, 92%, 44%);
+        --yellow-color: hsl(54, 95%, 38%);
+        --green-color: hsl(136, 75%, 36%);
+        --blue-color: hsl(220, 88%, 50%);
+
         --purple-gradient: linear-gradient(65deg, #7A20BA 0%, #3C2B4D 100%);
         --background-mesh-gradient-image: 
             linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
@@ -26,6 +29,7 @@
         --accent-color: #c084fc;
 
         --red-color: hsl(0, 100%, 69%);
+        --orange-color: hsl(34, 100%, 69%);
         --yellow-color: hsl(69, 100%, 69%);
         --green-color: hsl(136, 100%, 69%);
         --blue-color: hsl(220, 100%, 69%);
@@ -48,6 +52,7 @@
     --high-contrast-text-color: #ffff00;
     
     --high-contrast-red-color: hsl(0, 100%, 50%);
+    --high-contrast-orange-color: hsl(34, 100%, 50%);
     --high-contrast-yellow-color: hsl(69, 100%, 50%);
     --high-contrast-green-color: hsl(136, 100%, 50%);
     --high-contrast-blue-color: hsl(200, 100%, 50%);

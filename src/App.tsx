@@ -5,6 +5,7 @@ import { invoke } from "@tauri-apps/api/core";
 import "./style/style.css";
 import "./style/colors.css";
 import "./style/markdown.css";
+import "./style/verifier-result.css";
 
 import { View } from "./enums.ts";
 
@@ -153,7 +154,7 @@ function App() {
     return (
         <>
         <div style={s_app} className="App">
-            <Viewport currentTutorial={currentTutorial} openTutorial={openTutorial} tutorials={tutorials} toggleLargeFontMode={toggleLargeFontMode} go_back={goBack} current_advisory={currentAdvisory} openAdvisory={openAdvisory} active_view={view} settings={settings} advisories={advisories} toggleMenuNames={toggleMenuNames} toggleHighContrastMode={toggleHighContrastMode} update_advisories={refreshAdvisories} setView={setView}></Viewport>
+            <Viewport update_tutorials={refreshTutorials} currentTutorial={currentTutorial} openTutorial={openTutorial} tutorials={tutorials} toggleLargeFontMode={toggleLargeFontMode} go_back={goBack} current_advisory={currentAdvisory} openAdvisory={openAdvisory} active_view={view} settings={settings} advisories={advisories} toggleMenuNames={toggleMenuNames} toggleHighContrastMode={toggleHighContrastMode} update_advisories={refreshAdvisories} setView={setView}></Viewport>
             <BottomMenu settings={settings} active_view={view} home_fn={setViewHome} advisories_fn={setViewAdvisories} tutorials_fn={setViewTutorials} verifier_fn={setViewVerifier} settings_fn={setViewSettings} />
         </div>
         </>
@@ -175,8 +176,9 @@ interface viewportProps {
     tutorials: TutorialData[];
     openTutorial: (tutorial_slug: string) => void;
     currentTutorial: TutorialData | null;
+    update_tutorials: () => void;
 }
-function Viewport({ currentTutorial, toggleLargeFontMode, current_advisory, active_view, settings, advisories, toggleMenuNames, toggleHighContrastMode, update_advisories, setView, openAdvisory, go_back, tutorials, openTutorial }: viewportProps) {
+function Viewport({ update_tutorials, currentTutorial, toggleLargeFontMode, current_advisory, active_view, settings, advisories, toggleMenuNames, toggleHighContrastMode, update_advisories, setView, openAdvisory, go_back, tutorials, openTutorial }: viewportProps) {
 
     const s_main = {
         position: 'relative',
@@ -192,7 +194,7 @@ function Viewport({ currentTutorial, toggleLargeFontMode, current_advisory, acti
             case View.Advisories:
                 return <AdvisoriesView openAdvisory={openAdvisory} update_advisories={update_advisories} advisories={advisories} settings={settings} />
             case View.Tutorials:
-                return <TutorialsView settings={settings} tutorials={tutorials} openTutorial={openTutorial} />
+                return <TutorialsView update_tutorials={update_tutorials} settings={settings} tutorials={tutorials} openTutorial={openTutorial} />
             case View.Verifier:
                 return <VerifierView settings={settings} />
             case View.Settings:

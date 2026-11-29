@@ -64,10 +64,7 @@ export function VerifierView({ settings }: { settings: Settings }) {
             <div style={s_fade}>
                 <h1 style={s_header_1}>Sprawdź</h1>
                 <p style={s_subtitle}>
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                    Minus iste deserunt perferendis pariatur ea, molestiae amet
-                    officia illo, fuga nemo eaque laborum voluptatem repudiandae
-                    natus?
+                    Narzędzie do szybkiej weryfikacji podejrzanych linków, wiadomości oraz numerów telefonów, które pomoże Ci ocenić ryzyko oszustwa zanim podejmiesz działanie.
                 </p>
 
                 <ModeSelector
@@ -357,7 +354,7 @@ function VerifierInputBox({
         justifyContent: "center",
         alignItems: "center",
         fontWeight: 900,
-        color: "var(--red-color)",
+        color: settings.HighContrastMode ? 'var(--high-contrast-background-color)' : "var(--red-color)",
         fontSize: "1.25rem",
         padding: "20px",
     } as React.CSSProperties;
@@ -425,7 +422,7 @@ function VerifierInputBox({
 }
 
 function VerifierResult({ settings, checkResult, checkResultCategories }: { settings: Settings, checkResult: string | null, checkResultCategories: string[] | null }) {
-    const s_result_box_style = {
+    const s_result_box_style_default = {
         display: checkResult !== null ? `block` : `none`,
 
         background: settings.HighContrastMode
@@ -457,46 +454,55 @@ function VerifierResult({ settings, checkResult, checkResultCategories }: { sett
         width: "100%",
     } as React.CSSProperties;
 
-    const result_text_map: Record<string, { h: string; p: string }> = {
+    const result_map: Record<string, { h: string; p: string, c: string }> = {
         "0-msg": {
             "h": "Bezpieczna wiadomość",
-            "p": "Nie wykryto kategorii wymagających uwagi."
+            "p": "Nie wykryto kategorii wymagających uwagi.",
+            "c": settings.HighContrastMode ? "high-contrast-verifier-result-blue" : "verifier-result-blue"
         },
         "25-msg": {
             "h": "Niskie zagrożenie",
-            "p": "Wykryte kategorie wymagające uwagi:"
+            "p": "Wykryte kategorie wymagające uwagi:",
+            "c": settings.HighContrastMode ? "high-contrast-verifier-result-green" : "verifier-result-green"
         },
         "50-msg": {
             "h": "Uważaj",
-            "p": "Wykryte kategorie wymagające uwagi:"
+            "p": "Wykryte kategorie wymagające uwagi:",
+            "c": settings.HighContrastMode ? "high-contrast-verifier-result-yellow" : "verifier-result-yellow"
         },
         "75-msg": {
             "h": "Wysokie ryzyko",
-            "p": "Wykryte kategorie wymagające uwagi:"
+            "p": "Wykryte kategorie wymagające uwagi:",
+            "c": settings.HighContrastMode ? "high-contrast-verifier-result-orange" : "verifier-result-orange"
         },
         "100-msg": {
             "h": "Niebezpieczna wadomość",
-            "p": "Wykryte kategorie wymagające uwagi:"
+            "p": "Wykryte kategorie wymagające uwagi:",
+            "c": settings.HighContrastMode ? "high-contrast-verifier-result-red" : "verifier-result-red"
         },
         
         // URL check results
         "dangerous-url": {
             "h": "Niebezpieczna domena",
             "p": "Ta domena znajduje się na liście zagrożeń. Nie otwieraj jej i nie podawaj na niej żadnych danych.",
+            "c":  settings.HighContrastMode ? "high-contrast-verifier-result-red" : "verifier-result-red"
         },
         "safe-url": {
             "h": "Bezpieczna domena",
             "p": "Nie znaleziono tej domeny na liście znanych zagrożeń. Mimo to zachowaj ostrożność.",
+            "c": settings.HighContrastMode ? "high-contrast-verifier-result-yellow" : "verifier-result-yellow"
         },
         "invalid-url": {
             "h": "Nieprawidłowy adres",
             "p": "Możesz sprawdzać wyłącznie domeny internetowe, np. example.com. Adresy IP i adresy lokalne nie są obsługiwane.",
+            "c": settings.HighContrastMode ? "high-contrast-verifier-result-red" : "verifier-result-red"
         },
 
         // General error
         "error": {
             "h": "Błąd",
             "p": "Napotkano błąd podczas sprawdzania treści. Sprawdź ponownie później.",
+            "c": settings.HighContrastMode ? "high-contrast-verifier-result-red" : "verifier-result-red"
         },
     };
 
@@ -510,16 +516,22 @@ function VerifierResult({ settings, checkResult, checkResultCategories }: { sett
         "naganianie_okazje_wygrane": "Informacje o rzekomych wygranych i okazjach",
     }
 
-    const currentText = checkResult
-    ? (result_text_map[checkResult] ?? result_text_map.error)
+    const s_current_className = checkResult
+    ? (result_map[checkResult].c)
+    : settings.HighContrastMode 
+        ? "high-contrastverifier-result-default"
+        : "verifier-result-default";
+
+    const current_result_data = checkResult
+    ? (result_map[checkResult] ?? result_map.error)
     : null;
 
     return (
         <>
             <div style={s_center}>
-                <div style={s_result_box_style}>
-                    <h2>{currentText?.h ?? ""}</h2>
-                    <p>{currentText?.p ?? ""}</p>
+                <div style={{display: checkResult === null ? 'none' : 'block'}} className={s_current_className}>
+                    <h2>{current_result_data?.h ?? ""}</h2>
+                    <p>{current_result_data?.p ?? ""}</p>
                     <ul>
                         {
                             (checkResultCategories ?? []).map((category) => (

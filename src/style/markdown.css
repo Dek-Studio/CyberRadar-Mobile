@@ -5,7 +5,14 @@
     text-align: justify;
 
     & .tutorial-difficulty-easy {
-        color: var(--green-color);
+        color: var(--background-color);
+        background-color: color-mix(in srgb, var(--green-color) 75%, transparent);
+        border: 2px solid var(--green-color);
+        height: 1.5rem;
+        width: 6rem;
+        border-radius: 100px;
+        padding: 2px;
+        font-weight: 750;
         &::before {
             content: "";
             display: inline-block;
@@ -16,7 +23,14 @@
         }
     }
     & .tutorial-difficulty-medium {
-        color: var(--yellow-color);
+        color: var(--background-color);
+        background-color: color-mix(in srgb, var(--yellow-color) 75%, transparent);
+        border: 2px solid var(--yellow-color);
+        height: 1.5rem;
+        width: 6rem;
+        border-radius: 100px;
+        padding: 2px;
+        font-weight: 750;
         &::before {
             content: "";
             display: inline-block;
@@ -27,7 +41,14 @@
         }
     }
     & .tutorial-difficulty-hard {
-        color: var(--red-color);
+        color: var(--background-color);
+        background-color: color-mix(in srgb, var(--red-color) 75%, transparent);
+        border: 2px solid var(--red-color);
+        height: 1.5rem;
+        width: 6rem;
+        border-radius: 100px;
+        padding: 2px;
+        font-weight: 750;
         &::before {
             content: "";
             display: inline-block;
@@ -43,6 +64,7 @@
         margin-top: 1.75rem;
         margin-bottom: 0.5rem;
         color: var(--text-color-bright);
+        text-align: left;
     }
 
     & ul {
@@ -125,6 +147,7 @@
         margin-top: 1.75rem;
         margin-bottom: 0.5rem;
         color: var(--high-contrast-accent-color);
+        text-align: left;
     }
 
     & ul {

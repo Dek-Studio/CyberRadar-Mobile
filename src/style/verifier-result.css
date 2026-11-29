@@ -1,0 +1,483 @@
+.verifier-result-default {
+    background: var(--high-contrast-accent-color);
+    backdrop-filter: blur(1.5rem);
+    background-color: color-mix(in srgb, var(--text-color) 3%, transparent);
+    box-shadow: inset 0 0 12px .5px color-mix(in srgb, var(--text-color) 80%, transparent);
+    border-radius: .5rem;
+    color: var(--text-color-bright);
+    width: 85%;
+    flex-grow: 1;
+    font-size: 1rem;
+    padding: 1rem;
+    resize: vertical;
+    min-height: 7rem;
+
+    & h1, & h2, & h3, & h4, & h5, & h6 {
+        color: var(--text-color-bright);
+        font-size: 1.35rem;
+        text-wrap: wrap;
+        white-space: normal;
+        overflow-wrap: break-word;  
+        word-break: break-word;
+        margin: 0;
+        margin-bottom: .5rem;
+    }
+
+    & p {
+        margin: 0;
+        margin-bottom: .5rem;
+    }
+
+    & ul {
+        padding-left: 1rem;
+        margin: 0;
+    }
+    
+    & li {
+        margin-bottom: .3rem;
+    }
+}
+
+.verifier-result-red {
+    background: var(--high-contrast-accent-color);
+    backdrop-filter: blur(1.5rem);
+    background-color: color-mix(in srgb, var(--red-color) 10%, transparent);
+    box-shadow: inset 0 0 12px .5px color-mix(in srgb, var(--red-color) 100%, transparent);
+    border-radius: .5rem;
+    color: color-mix(in srgb, var(--red-color) 95%, transparent);
+    width: 85%;
+    flex-grow: 1;
+    font-size: 1rem;
+    padding: 1rem;
+    resize: vertical;
+    min-height: 7rem;
+
+    & h1, & h2, & h3, & h4, & h5, & h6 {
+        color: var(--red-color);
+        font-size: 1.35rem;
+        text-wrap: wrap;
+        white-space: normal;
+        overflow-wrap: break-word;  
+        word-break: break-word;
+        margin: 0;
+        margin-bottom: .5rem;
+    }
+
+    & p {
+        margin: 0;
+        margin-bottom: .5rem;
+    }
+
+    & ul {
+        padding-left: 1rem;
+        margin: 0;
+    }
+    
+    & li {
+        margin-bottom: .3rem;
+    }
+}
+
+.verifier-result-orange {
+    background: var(--high-contrast-accent-color);
+    backdrop-filter: blur(1.5rem);
+    background-color: color-mix(in srgb, var(--orange-color) 10%, transparent);
+    box-shadow: inset 0 0 12px .5px color-mix(in srgb, var(--orange-color) 100%, transparent);
+    border-radius: .5rem;
+    color: color-mix(in srgb, var(--orange-color) 95%, transparent);
+    width: 85%;
+    flex-grow: 1;
+    font-size: 1rem;
+    padding: 1rem;
+    resize: vertical;
+    min-height: 7rem;
+
+    & h1, & h2, & h3, & h4, & h5, & h6 {
+        color: var(--orange-color);
+        font-size: 1.35rem;
+        text-wrap: wrap;
+        white-space: normal;
+        overflow-wrap: break-word;  
+        word-break: break-word;
+        margin: 0;
+        margin-bottom: .5rem;
+    }
+
+    & p {
+        margin: 0;
+        margin-bottom: .5rem;
+    }
+
+    & ul {
+        padding-left: 1rem;
+        margin: 0;
+    }
+    
+    & li {
+        margin-bottom: .3rem;
+    }
+}
+
+.verifier-result-yellow {
+    background: var(--high-contrast-accent-color);
+    backdrop-filter: blur(1.5rem);
+    background-color: color-mix(in srgb, var(--yellow-color) 10%, transparent);
+    box-shadow: inset 0 0 12px .5px color-mix(in srgb, var(--yellow-color) 100%, transparent);
+    border-radius: .5rem;
+    color: color-mix(in srgb, var(--yellow-color) 95%, transparent);
+    width: 85%;
+    flex-grow: 1;
+    font-size: 1rem;
+    padding: 1rem;
+    resize: vertical;
+    min-height: 7rem;
+
+    & h1, & h2, & h3, & h4, & h5, & h6 {
+        color: var(--yellow-color);
+        font-size: 1.35rem;
+        text-wrap: wrap;
+        white-space: normal;
+        overflow-wrap: break-word;  
+        word-break: break-word;
+        margin: 0;
+        margin-bottom: .5rem;
+    }
+
+    & p {
+        margin: 0;
+        margin-bottom: .5rem;
+    }
+
+    & ul {
+        padding-left: 1rem;
+        margin: 0;
+    }
+    
+    & li {
+        margin-bottom: .3rem;
+    }
+}
+
+.verifier-result-green {
+    background: var(--high-contrast-accent-color);
+    backdrop-filter: blur(1.5rem);
+    background-color: color-mix(in srgb, var(--green-color) 10%, transparent);
+    box-shadow: inset 0 0 12px .5px color-mix(in srgb, var(--green-color) 100%, transparent);
+    border-radius: .5rem;
+    color: color-mix(in srgb, var(--green-color) 95%, transparent);
+    width: 85%;
+    flex-grow: 1;
+    font-size: 1rem;
+    padding: 1rem;
+    resize: vertical;
+    min-height: 7rem;
+
+    & h1, & h2, & h3, & h4, & h5, & h6 {
+        color: var(--green-color);
+        font-size: 1.35rem;
+        text-wrap: wrap;
+        white-space: normal;
+        overflow-wrap: break-word;  
+        word-break: break-word;
+        margin: 0;
+        margin-bottom: .5rem;
+    }
+
+    & p {
+        margin: 0;
+        margin-bottom: .5rem;
+    }
+
+    & ul {
+        padding-left: 1rem;
+        margin: 0;
+    }
+    
+    & li {
+        margin-bottom: .3rem;
+    }
+}
+
+.verifier-result-blue {
+    background: var(--high-contrast-accent-color);
+    backdrop-filter: blur(1.5rem);
+    background-color: color-mix(in srgb, var(--blue-color) 10%, transparent);
+    box-shadow: inset 0 0 12px .5px color-mix(in srgb, var(--blue-color) 100%, transparent);
+    border-radius: .5rem;
+    color: color-mix(in srgb, var(--blue-color) 95%, transparent);
+    width: 85%;
+    flex-grow: 1;
+    font-size: 1rem;
+    padding: 1rem;
+    resize: vertical;
+    min-height: 7rem;
+
+    & h1, & h2, & h3, & h4, & h5, & h6 {
+        color: var(--blue-color);
+        font-size: 1.35rem;
+        text-wrap: wrap;
+        white-space: normal;
+        overflow-wrap: break-word;  
+        word-break: break-word;
+        margin: 0;
+        margin-bottom: .5rem;
+    }
+
+    & p {
+        margin: 0;
+        margin-bottom: .5rem;
+    }
+
+    & ul {
+        padding-left: 1rem;
+        margin: 0;
+    }
+    
+    & li {
+        margin-bottom: .3rem;
+    }
+}
+
+/* ============================================================= */
+/* HIGH CONTRAST VERSIONS */
+/* ============================================================= */
+
+.high-contrast-verifier-result-default {
+    background: var(--high-contrast-accent-color);
+    backdrop-filter: blur(1.5rem);
+    background-color: var(--high-contrast-background-color);
+    box-shadow: 0 0 0 2px var(--high-contrast-text-color);
+    border-radius: .5rem;
+    color: var(--high-contrast-text-color);
+    width: 85%;
+    flex-grow: 1;
+    font-size: 1rem;
+    padding: 1rem;
+    resize: vertical;
+    min-height: 7rem;
+
+    & h1, & h2, & h3, & h4, & h5, & h6 {
+        color: var(--high-contrast-text-color);
+        font-size: 1.35rem;
+        text-wrap: wrap;
+        white-space: normal;
+        overflow-wrap: break-word;  
+        word-break: break-word;
+        margin: 0;
+        margin-bottom: .5rem;
+    }
+
+    & p {
+        margin: 0;
+        margin-bottom: .5rem;
+    }
+
+    & ul {
+        padding-left: 1rem;
+        margin: 0;
+    }
+    
+    & li {
+        margin-bottom: .3rem;
+    }
+}
+
+.high-contrast-verifier-result-red {
+    background: var(--high-contrast-accent-color);
+    background-color: var(--high-contrast-background-color);
+    box-shadow: 0 0 0 2px var(--high-contrast-red-color);
+    border-radius: .5rem;
+    color: var(--high-contrast-red-color);
+    width: 85%;
+    flex-grow: 1;
+    font-size: 1rem;
+    padding: 1rem;
+    resize: vertical;
+    min-height: 7rem;
+
+    & h1, & h2, & h3, & h4, & h5, & h6 {
+        color: var(--high-contrast-red-color);
+        font-size: 1.35rem;
+        text-wrap: wrap;
+        white-space: normal;
+        overflow-wrap: break-word;  
+        word-break: break-word;
+        margin: 0;
+        margin-bottom: .5rem;
+    }
+
+    & p {
+        margin: 0;
+        margin-bottom: .5rem;
+    }
+
+    & ul {
+        padding-left: 1rem;
+        margin: 0;
+    }
+    
+    & li {
+        margin-bottom: .3rem;
+    }
+}
+
+.high-contrast-verifier-result-orange {
+    background: var(--high-contrast-accent-color);
+    backdrop-filter: blur(1.5rem);
+    background-color: var(--high-contrast-background-color);
+    box-shadow: 0 0 0 2px var(--high-contrast-orange-color);
+    border-radius: .5rem;
+    color: var(--high-contrast-orange-color);
+    width: 85%;
+    flex-grow: 1;
+    font-size: 1rem;
+    padding: 1rem;
+    resize: vertical;
+    min-height: 7rem;
+
+    & h1, & h2, & h3, & h4, & h5, & h6 {
+        color: var(--high-contrast-orange-color);
+        font-size: 1.35rem;
+        text-wrap: wrap;
+        white-space: normal;
+        overflow-wrap: break-word;  
+        word-break: break-word;
+        margin: 0;
+        margin-bottom: .5rem;
+    }
+
+    & p {
+        margin: 0;
+        margin-bottom: .5rem;
+    }
+
+    & ul {
+        padding-left: 1rem;
+        margin: 0;
+    }
+    
+    & li {
+        margin-bottom: .3rem;
+    }
+}
+
+.high-contrast-verifier-result-yellow {
+    background: var(--high-contrast-accent-color);
+    backdrop-filter: blur(1.5rem);
+    background-color: var(--high-contrast-background-color);
+    box-shadow: 0 0 0 2px var(--high-contrast-yellow-color);
+    border-radius: .5rem;
+    color: var(--high-contrast-yellow-color);
+    width: 85%;
+    flex-grow: 1;
+    font-size: 1rem;
+    padding: 1rem;
+    resize: vertical;
+    min-height: 7rem;
+
+    & h1, & h2, & h3, & h4, & h5, & h6 {
+        color: var(--high-contrast-yellow-color);
+        font-size: 1.35rem;
+        text-wrap: wrap;
+        white-space: normal;
+        overflow-wrap: break-word;  
+        word-break: break-word;
+        margin: 0;
+        margin-bottom: .5rem;
+    }
+
+    & p {
+        margin: 0;
+        margin-bottom: .5rem;
+    }
+
+    & ul {
+        padding-left: 1rem;
+        margin: 0;
+    }
+    
+    & li {
+        margin-bottom: .3rem;
+    }
+}
+
+.high-contrast-verifier-result-green {
+    background: var(--high-contrast-accent-color);
+    backdrop-filter: blur(1.5rem);
+    background-color: var(--high-contrast-background-color);
+    box-shadow: 0 0 0 2px var(--high-contrast-green-color);
+    border-radius: .5rem;
+    color: var(--high-contrast-green-color);
+    width: 85%;
+    flex-grow: 1;
+    font-size: 1rem;
+    padding: 1rem;
+    resize: vertical;
+    min-height: 7rem;
+
+    & h1, & h2, & h3, & h4, & h5, & h6 {
+        color: var(--high-contrast-green-color);
+        font-size: 1.35rem;
+        text-wrap: wrap;
+        white-space: normal;
+        overflow-wrap: break-word;  
+        word-break: break-word;
+        margin: 0;
+        margin-bottom: .5rem;
+    }
+
+    & p {
+        margin: 0;
+        margin-bottom: .5rem;
+    }
+
+    & ul {
+        padding-left: 1rem;
+        margin: 0;
+    }
+    
+    & li {
+        margin-bottom: .3rem;
+    }
+}
+
+.high-contrast-verifier-result-blue {
+    background: var(--high-contrast-accent-color);
+    backdrop-filter: blur(1.5rem);
+    background-color: var(--high-contrast-background-color);
+    box-shadow: 0 0 0 2px var(--high-contrast-blue-color);
+    border-radius: .5rem;
+    color: var(--high-contrast-blue-color);
+    width: 85%;
+    flex-grow: 1;
+    font-size: 1rem;
+    padding: 1rem;
+    resize: vertical;
+    min-height: 7rem;
+
+    & h1, & h2, & h3, & h4, & h5, & h6 {
+        color: var(--high-contrast-blue-color);
+        font-size: 1.35rem;
+        text-wrap: wrap;
+        white-space: normal;
+        overflow-wrap: break-word;  
+        word-break: break-word;
+        margin: 0;
+        margin-bottom: .5rem;
+    }
+
+    & p {
+        margin: 0;
+        margin-bottom: .5rem;
+    }
+
+    & ul {
+        padding-left: 1rem;
+        margin: 0;
+    }
+    
+    & li {
+        margin-bottom: .3rem;
+    }
+}
+
