@@ -1,4 +1,4 @@
-![CyberRadar - Mobile application](readme-heading.png)
+![CyberRadar - Mobile application](banner.png)
 
 
 
